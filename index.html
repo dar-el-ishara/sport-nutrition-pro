@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SPORT NUTRITION &amp; PERFORMANCE PRO</title>
+<style>@font-face{font-family:Cairo;src:local("Cairo"),local("Segoe UI"),local("Tahoma");font-weight:200 1000}
+:root{--bg:#0b1530;--bg2:#121f42;--card:#172652;--tx:#eef2ff;--mu:#9fb0d8;--gold:#f5b942;--ok:#3ddc97;--bad:#ff6b6b;--line:#27396f}
+body.light{--bg:#f5f7fc;--bg2:#fff;--card:#fff;--tx:#14204a;--mu:#5a6a94;--gold:#b97a00;--ok:#0a8f5a;--bad:#c62828;--line:#d6dcef}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,sans-serif;font-size:16px;line-height:1.7}
+#app{padding:12px 14px 90px;max-width:720px;margin:0 auto}
+h1{font-size:22px;margin:8px 0}h2{font-size:18px;margin:14px 0 6px;color:var(--gold)}h3{font-size:16px;margin:12px 0 4px}
+a{color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:12px;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card.click{cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--gold);color:#101a38;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.sm{padding:4px 10px;font-size:14px}
+input,select,textarea{width:100%;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit}
+label{display:block;font-size:14px;color:var(--mu);margin-top:8px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.bar{height:10px;background:var(--bg2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--gold)}
+.warn{border-color:var(--gold);background:rgba(245,185,66,.1)}
+.bad{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.ok{color:var(--ok)}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:20px;font-size:13px;margin:2px;color:var(--mu);cursor:pointer}
+.chip.on{background:var(--gold);color:#101a38;border-color:var(--gold)}
+#nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--line);display:flex;padding:4px 0 max(4px,env(safe-area-inset-bottom));z-index:9}
+#nav a{flex:1;text-align:center;text-decoration:none;color:var(--mu);font-size:12px;padding:4px 0}
+#nav a.on{color:var(--gold);font-weight:700}
+#nav a b{display:block;font-size:20px;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:5px;text-align:right}
+.opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit}
+.opt.right{border-color:var(--ok)}.opt.wrong{border-color:var(--bad)}
+.src{font-size:13px;color:var(--mu)}
+.en{direction:ltr;unicode-bidi:embed;display:inline-block}
+</style></head>
+<body><div id="app"></div>
+<nav id="nav"></nav>
+<script>/* Values per 100 g, USDA FoodData Central SR Legacy (2018-04 release), copied unchanged. null = not reported by USDA. */
+var FOODS=[{"id": "171477", "ar": "صدر دجاج مشوي", "en": "Chicken breast, roasted", "usda": "Chicken, broilers or fryers, breast, meat only, cooked, roasted", "cat": "meat", "state": "cooked", "n": {"kcal": 165.0, "p": 31.02, "f": 3.57, "c": 0.0, "fib": 0.0, "na": 74.0, "k": 256.0, "ca": 15.0, "fe": 1.04, "mg": 29.0, "vc": 0.0, "zn": 1.0}, "portion": {"d": "1 cup, chopped or diced", "g": 140.0}}, {"id": "171077", "ar": "صدر دجاج نيء", "en": "Chicken breast, raw", "usda": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw", "cat": "meat", "state": "raw", "n": {"kcal": 120.0, "p": 22.5, "f": 2.62, "c": 0.0, "fib": 0.0, "na": 45.0, "k": 334.0, "ca": 5.0, "fe": 0.37, "mg": 28.0, "vc": 0.0, "zn": 0.68}, "portion": {"d": "4 oz", "g": 113.0}}, {"id": "174030", "ar": "لحم بقري مفروم 90% (نيء)", "en": "Beef, ground 90% lean", "usda": "Beef, ground, 90% lean meat / 10% fat, raw", "cat": "meat", "state": "raw", "n": {"kcal": 176.0, "p": 20.0, "f": 10.0, "c": 0.0, "fib": 0.0, "na": 66.0, "k": 321.0, "ca": 12.0, "fe": 2.24, "mg": 20.0, "vc": 0.0, "zn": 4.79}, "portion": {"d": "4 oz", "g": 113.0}}, {"id": "174370", "ar": "لحم ضأن مفروم (نيء)", "en": "Lamb, ground", "usda": "Lamb, ground, raw", "cat": "meat", "state": "raw", "n": {"kcal": 282.0, "p": 16.56, "f": 23.41, "c": 0.0, "fib": 0.0, "na": 59.0, "k": 222.0, "ca": 16.0, "fe": 1.55, "mg": 21.0, "vc": 0.0, "zn": 3.41}, "portion": {"d": "1 oz", "g": 28.4}}, {"id": "173709", "ar": "تونة معلبة بالماء (مصفاة)", "en": "Tuna, light, canned in water", "usda": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)", "cat": "meat", "state": "canned", "n": {"kcal": 86.0, "p": 19.44, "f": 0.96, "c": 0.0, "fib": 0.0, "na": 247.0, "k": 179.0, "ca": 17.0, "fe": 1.63, "mg": 23.0, "vc": 0.0, "zn": 0.69}, "portion": {"d": "1 oz", "g": 28.4}}, {"id": "175168", "ar": "سلمون مزروع مطبوخ", "en": "Salmon, Atlantic farmed, cooked", "usda": "Fish, salmon, Atlantic, farmed, cooked, dry heat", "cat": "meat", "state": "cooked", "n": {"kcal": 206.0, "p": 22.1, "f": 12.35, "c": 0.0, "fib": 0.0, "na": 61.0, "k": 384.0, "ca": 15.0, "fe": 0.34, "mg": 30.0, "vc": 3.7, "zn": 0.43}, "portion": {"d": "3 oz", "g": 85.0}}, {"id": "175177", "ar": "بلطي مطبوخ", "en": "Tilapia, cooked", "usda": "Fish, tilapia, cooked, dry heat", "cat": "meat", "state": "cooked", "n": {"kcal": 128.0, "p": 26.15, "f": 2.65, "c": 0.0, "fib": 0.0, "na": 56.0, "k": 380.0, "ca": 14.0, "fe": 0.69, "mg": 34.0, "vc": 0.0, "zn": 0.41}, "portion": {"d": "1 fillet", "g": 87.0}}, {"id": "175139", "ar": "سردين معلب بالزيت (مصفى)", "en": "Sardine, canned in oil", "usda": "Fish, sardine, Atlantic, canned in oil, drained solids with bone", "cat": "meat", "state": "canned", "n": {"kcal": 208.0, "p": 24.62, "f": 11.45, "c": 0.0, "fib": 0.0, "na": 307.0, "k": 397.0, "ca": 382.0, "fe": 2.92, "mg": 39.0, "vc": 0.0, "zn": 1.31}, "portion": {"d": "1 cup, drained", "g": 149.0}}, {"id": "171287", "ar": "بيض كامل نيء", "en": "Egg, whole, raw", "usda": "Egg, whole, raw, fresh", "cat": "dairy", "state": "raw", "n": {"kcal": 143.0, "p": 12.56, "f": 9.51, "c": 0.72, "fib": 0.0, "na": 142.0, "k": 138.0, "ca": 56.0, "fe": 1.75, "mg": 12.0, "vc": 0.0, "zn": 1.29}, "portion": {"d": "1 large", "g": 50.0}}, {"id": "173424", "ar": "بيض مسلوق", "en": "Egg, hard-boiled", "usda": "Egg, whole, cooked, hard-boiled", "cat": "dairy", "state": "cooked", "n": {"kcal": 155.0, "p": 12.58, "f": 10.61, "c": 1.12, "fib": 0.0, "na": 124.0, "k": 126.0, "ca": 50.0, "fe": 1.19, "mg": 10.0, "vc": 0.0, "zn": 1.05}, "portion": {"d": "1 cup, chopped", "g": 136.0}}, {"id": "171265", "ar": "لبن كامل الدسم", "en": "Milk, whole", "usda": "Milk, whole, 3.25% milkfat, with added vitamin D", "cat": "dairy", "state": "liquid", "n": {"kcal": 61.0, "p": 3.15, "f": 3.25, "c": 4.8, "fib": 0.0, "na": 43.0, "k": 132.0, "ca": 113.0, "fe": 0.03, "mg": 10.0, "vc": 0.0, "zn": 0.37}, "portion": {"d": "1 cup", "g": 244.0}}, {"id": "171267", "ar": "لبن 2% دسم", "en": "Milk, 2% fat", "usda": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D", "cat": "dairy", "state": "liquid", "n": {"kcal": 50.0, "p": 3.3, "f": 1.98, "c": 4.8, "fib": 0.0, "na": 47.0, "k": 140.0, "ca": 120.0, "fe": 0.02, "mg": 11.0, "vc": 0.2, "zn": 0.48}, "portion": {"d": "1 cup", "g": 244.0}}, {"id": "170886", "ar": "زبادي قليل الدسم", "en": "Yogurt, plain, low fat", "usda": "Yogurt, plain, low fat", "cat": "dairy", "state": "ready", "n": {"kcal": 63.0, "p": 5.25, "f": 1.55, "c": 7.04, "fib": 0.0, "na": 70.0, "k": 234.0, "ca": 183.0, "fe": 0.08, "mg": 17.0, "vc": 0.8, "zn": 0.89}, "portion": {"d": "1 container (6 oz)", "g": 170.0}}, {"id": "170894", "ar": "زبادي يوناني خالي الدسم", "en": "Yogurt, Greek, nonfat", "usda": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)", "cat": "dairy", "state": "ready", "n": {"kcal": 59.0, "p": 10.19, "f": 0.39, "c": 3.6, "fib": 0.0, "na": 36.0, "k": 141.0, "ca": 110.0, "fe": 0.07, "mg": 11.0, "vc": 0.0, "zn": 0.52}, "portion": {"d": "1 container", "g": 170.0}}, {"id": "173420", "ar": "جبنة فيتا", "en": "Cheese, feta", "usda": "Cheese, feta", "cat": "dairy", "state": "ready", "n": {"kcal": 265.0, "p": 14.21, "f": 21.49, "c": 3.88, "fib": 0.0, "na": 1139.0, "k": 62.0, "ca": 493.0, "fe": 0.65, "mg": 19.0, "vc": 0.0, "zn": 2.88}, "portion": {"d": "1 cup, crumbled", "g": 150.0}}, {"id": "170847", "ar": "جبنة موتزاريلا قليلة الدسم", "en": "Cheese, mozzarella part-skim", "usda": "Cheese, mozzarella, part skim milk", "cat": "dairy", "state": "ready", "n": {"kcal": 254.0, "p": 24.26, "f": 15.92, "c": 2.77, "fib": 0.0, "na": 619.0, "k": 84.0, "ca": 782.0, "fe": 0.22, "mg": 23.0, "vc": 0.0, "zn": 2.76}, "portion": {"d": "1 oz", "g": 28.4}}, {"id": "168878", "ar": "أرز أبيض مطبوخ", "en": "Rice, white, cooked", "usda": "Rice, white, long-grain, regular, enriched, cooked", "cat": "grains", "state": "cooked", "n": {"kcal": 130.0, "p": 2.69, "f": 0.28, "c": 28.17, "fib": 0.4, "na": 1.0, "k": 35.0, "ca": 10.0, "fe": 1.2, "mg": 12.0, "vc": 0.0, "zn": 0.49}, "portion": {"d": "1 cup", "g": 158.0}}, {"id": "168877", "ar": "أرز أبيض نيء", "en": "Rice, white, raw", "usda": "Rice, white, long-grain, regular, raw, enriched", "cat": "grains", "state": "raw", "n": {"kcal": 365.0, "p": 7.13, "f": 0.66, "c": 79.95, "fib": 1.3, "na": 5.0, "k": 115.0, "ca": 28.0, "fe": 4.31, "mg": 25.0, "vc": 0.0, "zn": 1.09}, "portion": {"d": "1 cup", "g": 185.0}}, {"id": "169737", "ar": "مكرونة مطبوخة", "en": "Pasta, cooked", "usda": "Pasta, cooked, enriched, without added salt", "cat": "grains", "state": "cooked", "n": {"kcal": 158.0, "p": 5.8, "f": 0.93, "c": 30.86, "fib": 1.8, "na": 1.0, "k": 44.0, "ca": 7.0, "fe": 1.28, "mg": 18.0, "vc": 0.0, "zn": 0.51}, "portion": {"d": "1 cup spaghetti not packed", "g": 124.0}}, {"id": "172688", "ar": "خبز قمح كامل", "en": "Bread, whole-wheat", "usda": "Bread, whole-wheat, commercially prepared", "cat": "grains", "state": "ready", "n": {"kcal": 252.0, "p": 12.45, "f": 3.5, "c": 42.71, "fib": 6.0, "na": 455.0, "k": 254.0, "ca": 161.0, "fe": 2.47, "mg": 75.0, "vc": 0.0, "zn": 1.77}, "portion": {"d": "1 slice", "g": 32.0}}, {"id": "174915", "ar": "خبز بيتا أبيض", "en": "Bread, pita, white", "usda": "Bread, pita, white, enriched", "cat": "grains", "state": "ready", "n": {"kcal": 275.0, "p": 9.1, "f": 1.2, "c": 55.7, "fib": 2.2, "na": 536.0, "k": 120.0, "ca": 86.0, "fe": 2.62, "mg": 26.0, "vc": 0.0, "zn": 0.84}, "portion": {"d": "1 pita, large (6-1/2\" dia)", "g": 60.0}}, {"id": "169705", "ar": "شوفان (جاف)", "en": "Oats, dry", "usda": "Oats (Includes foods for USDA's Food Distribution Program)", "cat": "grains", "state": "dry", "n": {"kcal": 389.0, "p": 16.89, "f": 6.9, "c": 66.27, "fib": 10.6, "na": 2.0, "k": 429.0, "ca": 54.0, "fe": 4.72, "mg": 177.0, "vc": 0.0, "zn": 3.97}, "portion": {"d": "1 cup", "g": 156.0}}, {"id": "170287", "ar": "برغل مطبوخ", "en": "Bulgur, cooked", "usda": "Bulgur, cooked", "cat": "grains", "state": "cooked", "n": {"kcal": 83.0, "p": 3.08, "f": 0.24, "c": 18.58, "fib": 4.5, "na": 5.0, "k": 68.0, "ca": 10.0, "fe": 0.96, "mg": 32.0, "vc": 0.0, "zn": 0.57}, "portion": {"d": "1 cup", "g": 182.0}}, {"id": "169700", "ar": "كسكسي مطبوخ", "en": "Couscous, cooked", "usda": "Couscous, cooked", "cat": "grains", "state": "cooked", "n": {"kcal": 112.0, "p": 3.79, "f": 0.16, "c": 23.22, "fib": 1.4, "na": 5.0, "k": 58.0, "ca": 8.0, "fe": 0.38, "mg": 8.0, "vc": 0.0, "zn": 0.26}, "portion": {"d": "1 cup, cooked", "g": 157.0}}, {"id": "170438", "ar": "بطاطس مسلوقة بقشرها", "en": "Potato, boiled in skin", "usda": "Potatoes, boiled, cooked in skin, flesh, without salt", "cat": "veg", "state": "cooked", "n": {"kcal": 87.0, "p": 1.87, "f": 0.1, "c": 20.13, "fib": 1.8, "na": 4.0, "k": 379.0, "ca": 5.0, "fe": 0.31, "mg": 22.0, "vc": 13.0, "zn": 0.3}, "portion": {"d": "0.5 cup", "g": 78.0}}, {"id": "168483", "ar": "بطاطا مخبوزة", "en": "Sweet potato, baked", "usda": "Sweet potato, cooked, baked in skin, flesh, without salt", "cat": "veg", "state": "cooked", "n": {"kcal": 90.0, "p": 2.01, "f": 0.15, "c": 20.71, "fib": 3.3, "na": 36.0, "k": 475.0, "ca": 38.0, "fe": 0.69, "mg": 27.0, "vc": 19.6, "zn": 0.32}, "portion": {"d": "1 cup", "g": 200.0}}, {"id": "168525", "ar": "ذرة حلوة مسلوقة", "en": "Corn, sweet, boiled", "usda": "Corn, sweet, yellow, cooked, boiled, drained, with salt", "cat": "veg", "state": "cooked", "n": {"kcal": 96.0, "p": 3.41, "f": 1.5, "c": 20.98, "fib": 2.4, "na": 253.0, "k": 218.0, "ca": 3.0, "fe": 0.45, "mg": 26.0, "vc": 5.5, "zn": 0.62}, "portion": {"d": "1 ear small (5-1/2\" to 6-1/2\" long)", "g": 89.0}}, {"id": "170457", "ar": "طماطم نيئة", "en": "Tomato, raw", "usda": "Tomatoes, red, ripe, raw, year round average", "cat": "veg", "state": "raw", "n": {"kcal": 18.0, "p": 0.88, "f": 0.2, "c": 3.89, "fib": 1.2, "na": 5.0, "k": 237.0, "ca": 10.0, "fe": 0.27, "mg": 11.0, "vc": 13.7, "zn": 0.17}, "portion": {"d": "1 cup cherry tomatoes", "g": 149.0}}, {"id": "168409", "ar": "خيار بقشره", "en": "Cucumber, raw", "usda": "Cucumber, with peel, raw", "cat": "veg", "state": "raw", "n": {"kcal": 15.0, "p": 0.65, "f": 0.11, "c": 3.63, "fib": 0.5, "na": 2.0, "k": 147.0, "ca": 16.0, "fe": 0.28, "mg": 13.0, "vc": 2.8, "zn": 0.2}, "portion": {"d": "0.5 cup slices", "g": 52.0}}, {"id": "168462", "ar": "سبانخ نيئة", "en": "Spinach, raw", "usda": "Spinach, raw", "cat": "veg", "state": "raw", "n": {"kcal": 23.0, "p": 2.86, "f": 0.39, "c": 3.63, "fib": 2.2, "na": 79.0, "k": 558.0, "ca": 99.0, "fe": 2.71, "mg": 79.0, "vc": 28.1, "zn": 0.53}, "portion": {"d": "1 cup", "g": 30.0}}, {"id": "170393", "ar": "جزر نيء", "en": "Carrot, raw", "usda": "Carrots, raw", "cat": "veg", "state": "raw", "n": {"kcal": 41.0, "p": 0.93, "f": 0.24, "c": 9.58, "fib": 2.8, "na": 69.0, "k": 320.0, "ca": 33.0, "fe": 0.3, "mg": 12.0, "vc": 5.9, "zn": 0.24}, "portion": {"d": "1 cup chopped", "g": 128.0}}, {"id": "169261", "ar": "بامية مسلوقة", "en": "Okra, boiled", "usda": "Okra, cooked, boiled, drained, without salt", "cat": "veg", "state": "cooked", "n": {"kcal": 22.0, "p": 1.87, "f": 0.21, "c": 4.51, "fib": 2.5, "na": 6.0, "k": 135.0, "ca": 77.0, "fe": 0.28, "mg": 36.0, "vc": 16.3, "zn": 0.43}, "portion": {"d": "0.5 cup slices", "g": 80.0}}, {"id": "169229", "ar": "باذنجان مسلوق", "en": "Eggplant, boiled", "usda": "Eggplant, cooked, boiled, drained, without salt", "cat": "veg", "state": "cooked", "n": {"kcal": 35.0, "p": 0.83, "f": 0.23, "c": 8.73, "fib": 2.5, "na": 1.0, "k": 123.0, "ca": 6.0, "fe": 0.25, "mg": 11.0, "vc": 1.3, "zn": 0.12}, "portion": {"d": "1 cup (1\" cubes)", "g": 99.0}}, {"id": "173944", "ar": "موز", "en": "Banana, raw", "usda": "Bananas, raw", "cat": "veg", "state": "raw", "n": {"kcal": 89.0, "p": 1.09, "f": 0.33, "c": 22.84, "fib": 2.6, "na": 1.0, "k": 358.0, "ca": 5.0, "fe": 0.26, "mg": 27.0, "vc": 8.7, "zn": 0.15}, "portion": {"d": "1 cup, mashed", "g": 225.0}}, {"id": "171688", "ar": "تفاح بقشره", "en": "Apple, raw with skin", "usda": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)", "cat": "veg", "state": "raw", "n": {"kcal": 52.0, "p": 0.26, "f": 0.17, "c": 13.81, "fib": 2.4, "na": 1.0, "k": 107.0, "ca": 6.0, "fe": 0.12, "mg": 5.0, "vc": 4.6, "zn": 0.04}, "portion": {"d": "1 cup, quartered or chopped", "g": 125.0}}, {"id": "169097", "ar": "برتقال", "en": "Orange, raw", "usda": "Oranges, raw, all commercial varieties", "cat": "veg", "state": "raw", "n": {"kcal": 47.0, "p": 0.94, "f": 0.12, "c": 11.75, "fib": 2.4, "na": 0.0, "k": 181.0, "ca": 40.0, "fe": 0.1, "mg": 10.0, "vc": 53.2, "zn": 0.07}, "portion": {"d": "1 cup, sections", "g": 180.0}}, {"id": "167765", "ar": "بطيخ", "en": "Watermelon, raw", "usda": "Watermelon, raw", "cat": "veg", "state": "raw", "n": {"kcal": 30.0, "p": 0.61, "f": 0.15, "c": 7.55, "fib": 0.4, "na": 1.0, "k": 112.0, "ca": 7.0, "fe": 0.24, "mg": 10.0, "vc": 8.1, "zn": 0.1}, "portion": {"d": "1 cup, balls", "g": 154.0}}, {"id": "168191", "ar": "تمر مجهول (Medjool)", "en": "Dates, Medjool", "usda": "Dates, medjool", "cat": "veg", "state": "dried", "n": {"kcal": 277.0, "p": 1.81, "f": 0.15, "c": 74.97, "fib": 6.7, "na": 1.0, "k": 696.0, "ca": 64.0, "fe": 0.9, "mg": 54.0, "vc": 0.0, "zn": 0.44}, "portion": {"d": "1 date, pitted", "g": 24.0}}, {"id": "171705", "ar": "أفوكادو", "en": "Avocado, raw", "usda": "Avocados, raw, all commercial varieties", "cat": "veg", "state": "raw", "n": {"kcal": 160.0, "p": 2.0, "f": 14.66, "c": 8.53, "fib": 6.7, "na": 7.0, "k": 485.0, "ca": 12.0, "fe": 0.55, "mg": 29.0, "vc": 10.0, "zn": 0.64}, "portion": {"d": "1 cup, cubes", "g": 150.0}}, {"id": "173021", "ar": "تين طازج", "en": "Figs, raw", "usda": "Figs, raw", "cat": "veg", "state": "raw", "n": {"kcal": 74.0, "p": 0.75, "f": 0.3, "c": 19.18, "fib": 2.9, "na": 1.0, "k": 232.0, "ca": 35.0, "fe": 0.37, "mg": 17.0, "vc": 2.0, "zn": 0.15}, "portion": {"d": "1 large (2-1/2\" dia)", "g": 64.0}}, {"id": "172421", "ar": "عدس مسلوق", "en": "Lentils, boiled", "usda": "Lentils, mature seeds, cooked, boiled, without salt", "cat": "legumes", "state": "cooked", "n": {"kcal": 116.0, "p": 9.02, "f": 0.38, "c": 20.13, "fib": 7.9, "na": 2.0, "k": 369.0, "ca": 19.0, "fe": 3.33, "mg": 36.0, "vc": 1.5, "zn": 1.27}, "portion": {"d": "1 cup", "g": 198.0}}, {"id": "173757", "ar": "حمص مسلوق", "en": "Chickpeas, boiled", "usda": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt", "cat": "legumes", "state": "cooked", "n": {"kcal": 164.0, "p": 8.86, "f": 2.59, "c": 27.42, "fib": 7.6, "na": 7.0, "k": 291.0, "ca": 49.0, "fe": 2.89, "mg": 48.0, "vc": 1.3, "zn": 1.53}, "portion": {"d": "1 cup", "g": 164.0}}, {"id": "173753", "ar": "فول مدمس (فول حب مسلوق)", "en": "Fava beans, boiled", "usda": "Broadbeans (fava beans), mature seeds, cooked, boiled, without salt", "cat": "legumes", "state": "cooked", "n": {"kcal": 110.0, "p": 7.6, "f": 0.4, "c": 19.65, "fib": 5.4, "na": 5.0, "k": 268.0, "ca": 36.0, "fe": 1.5, "mg": 43.0, "vc": 0.3, "zn": 1.01}, "portion": {"d": "1 cup", "g": 170.0}}, {"id": "173740", "ar": "فاصوليا حمراء مسلوقة", "en": "Kidney beans, boiled", "usda": "Beans, kidney, all types, mature seeds, cooked, boiled, without salt", "cat": "legumes", "state": "cooked", "n": {"kcal": 127.0, "p": 8.67, "f": 0.5, "c": 22.8, "fib": 6.4, "na": 1.0, "k": 405.0, "ca": 35.0, "fe": 2.22, "mg": 42.0, "vc": 1.2, "zn": 1.0}, "portion": {"d": "1 cup", "g": 177.0}}, {"id": "174289", "ar": "حمص بالطحينة (تجاري)", "en": "Hummus, commercial", "usda": "Hummus, commercial", "cat": "legumes", "state": "ready", "n": {"kcal": 237.0, "p": 7.78, "f": 17.82, "c": 15.0, "fib": 5.5, "na": 426.0, "k": 312.0, "ca": 47.0, "fe": 2.54, "mg": 75.0, "vc": 0.0, "zn": 1.44}, "portion": {"d": "1 tbsp", "g": 15.0}}, {"id": "172455", "ar": "فلافل (مطبوخ منزليا، وصفة USDA)", "en": "Falafel, home-prepared (USDA recipe)", "usda": "Falafel, home-prepared", "cat": "legumes", "state": "cooked", "n": {"kcal": 333.0, "p": 13.31, "f": 17.8, "c": 31.84, "fib": null, "na": 294.0, "k": 585.0, "ca": 54.0, "fe": 3.42, "mg": 82.0, "vc": 1.6, "zn": 1.5}, "portion": {"d": "1 patty (approx 2-1/4\" dia)", "g": 17.0}}, {"id": "170568", "ar": "لوز مقشر", "en": "Almonds, blanched", "usda": "Nuts, almonds, blanched", "cat": "nuts", "state": "dry", "n": {"kcal": 590.0, "p": 21.4, "f": 52.52, "c": 18.67, "fib": 9.9, "na": 19.0, "k": 659.0, "ca": 236.0, "fe": 3.28, "mg": 268.0, "vc": 0.0, "zn": 2.97}, "portion": {"d": "1 cup whole kernels", "g": 145.0}}, {"id": "170187", "ar": "عين جمل (جوز)", "en": "Walnuts, English", "usda": "Nuts, walnuts, english", "cat": "nuts", "state": "dry", "n": {"kcal": 654.0, "p": 15.23, "f": 65.21, "c": 13.71, "fib": 6.7, "na": 2.0, "k": 441.0, "ca": 98.0, "fe": 2.91, "mg": 158.0, "vc": 1.3, "zn": 3.09}, "portion": {"d": "1 cup, chopped", "g": 117.0}}, {"id": "170162", "ar": "كاجو نيء", "en": "Cashews, raw", "usda": "Nuts, cashew nuts, raw", "cat": "nuts", "state": "dry", "n": {"kcal": 553.0, "p": 18.22, "f": 43.85, "c": 30.19, "fib": 3.3, "na": 12.0, "k": 660.0, "ca": 37.0, "fe": 6.68, "mg": 292.0, "vc": 0.5, "zn": 5.78}, "portion": {"d": "1 oz", "g": 28.4}}, {"id": "170562", "ar": "بذور عباد الشمس", "en": "Sunflower seed kernels", "usda": "Seeds, sunflower seed kernels, dried", "cat": "nuts", "state": "dry", "n": {"kcal": 584.0, "p": 20.78, "f": 51.46, "c": 20.0, "fib": 8.6, "na": 9.0, "k": 645.0, "ca": 78.0, "fe": 5.25, "mg": 325.0, "vc": 1.4, "zn": 5.0}, "portion": {"d": "1 cup, with hulls, edible yield", "g": 46.0}}, {"id": "170189", "ar": "طحينة", "en": "Tahini (sesame butter)", "usda": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)", "cat": "nuts", "state": "ready", "n": {"kcal": 595.0, "p": 17.0, "f": 53.76, "c": 21.19, "fib": 9.3, "na": 115.0, "k": 414.0, "ca": 426.0, "fe": 8.95, "mg": 95.0, "vc": 0.0, "zn": 4.62}, "portion": {"d": "1 tbsp", "g": 15.0}}, {"id": "172470", "ar": "زبدة فول سوداني", "en": "Peanut butter, smooth", "usda": "Peanut butter, smooth style, without salt", "cat": "nuts", "state": "ready", "n": {"kcal": 598.0, "p": 22.21, "f": 51.36, "c": 22.31, "fib": 5.0, "na": 17.0, "k": 558.0, "ca": 49.0, "fe": 1.74, "mg": 168.0, "vc": 0.0, "zn": 2.51}, "portion": {"d": "2 tbsp", "g": 32.0}}, {"id": "171413", "ar": "زيت زيتون", "en": "Olive oil", "usda": "Oil, olive, salad or cooking", "cat": "fats", "state": "liquid", "n": {"kcal": 884.0, "p": 0.0, "f": 100.0, "c": 0.0, "fib": 0.0, "na": 2.0, "k": 1.0, "ca": 1.0, "fe": 0.56, "mg": 0.0, "vc": 0.0, "zn": 0.0}, "portion": {"d": "1 tablespoon", "g": 13.5}}, {"id": "169640", "ar": "عسل نحل", "en": "Honey", "usda": "Honey", "cat": "fats", "state": "ready", "n": {"kcal": 304.0, "p": 0.3, "f": 0.0, "c": 82.4, "fib": 0.2, "na": 4.0, "k": 52.0, "ca": 6.0, "fe": 0.42, "mg": 2.0, "vc": 0.5, "zn": 0.22}, "portion": {"d": "1 cup", "g": 339.0}}, {"id": "169655", "ar": "سكر", "en": "Sugar, granulated", "usda": "Sugars, granulated", "cat": "fats", "state": "dry", "n": {"kcal": 387.0, "p": 0.0, "f": 0.0, "c": 99.98, "fib": 0.0, "na": 1.0, "k": 2.0, "ca": 1.0, "fe": 0.05, "mg": 0.0, "vc": 0.0, "zn": 0.01}, "portion": {"d": "1 serving packet", "g": 2.8}}];
+var FOOD_CATS={meat:"اللحوم والدواجن والأسماك",dairy:"البيض ومنتجات الألبان",grains:"الحبوب والنشويات",veg:"الخضراوات والفاكهة",legumes:"البقوليات",nuts:"المكسرات والبذور",fats:"الدهون والزيوت والسكريات"};
+var FOOD_STATE={raw:"نيء",cooked:"مطبوخ",canned:"معلب",ready:"جاهز",dry:"جاف",liquid:"سائل",dried:"مجفف"};
+</script><script>/* SPORT NUTRITION & PERFORMANCE PRO - content
+   Every number below was read by the builder in the source listed beside it (see SRC).
+   Date last reviewed by builder: 2026-12-03. No specialist (dietitian/physician) has reviewed it. */
+var REVIEWED = '2026-12-03';
+var SRC = {
+  UEFA: {n:'UEFA expert group statement on nutrition in elite football (Collins et al., Br J Sports Med 2021;55:416-442)', u:'https://bjsm.bmj.com/content/55/8/416', r:'قُرئت الصفحة (الجزء المتاح منها)'},
+  TIM: {n:'ISSN position stand: nutrient timing (Kerksick et al., 2017)', u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/', r:'قُرئت النقاط الرئيسية للموقف'},
+  CRE: {n:'ISSN position stand: safety and efficacy of creatine supplementation (Kreider et al., 2017)', u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/', r:'قُرئت مقتطفات من النص'},
+  CAF: {n:'ISSN position stand: caffeine and exercise performance (Guest et al., 2021)', u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/', r:'قُرئت النقاط الرئيسية للموقف'},
+  PROT: {n:'Morton et al., Br J Sports Med 2018: protein supplementation and resistance training gains (meta-analysis)', u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/', r:'قُرئ الملخص والنتائج'},
+  ADA: {n:'Academy of Nutrition and Dietetics, Dietitians of Canada, ACSM: Nutrition and Athletic Performance (Thomas et al., 2016)', u:'https://pubmed.ncbi.nlm.nih.gov/26920240/', r:'قُرئ الملخص فقط'},
+  WHO: {n:'WHO fact sheet: Healthy diet', u:'https://www.who.int/news-room/fact-sheets/detail/healthy-diet', r:'قُرئت الصفحة'},
+  WHOBMI: {n:'WHO: Malnutrition in women (BMI cut-offs, WHO 1995)', u:'https://www.who.int/data/nutrition/nlis/info/malnutrition-in-women', r:'قُرئت الصفحة (مقتطف من البحث)'},
+  ODS: {n:'NIH Office of Dietary Supplements: Dietary Supplements for Exercise and Athletic Performance (Health Professional fact sheet)', u:'https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/', r:'قُرئ جدول المكملات وأجزاء من النص'},
+  MIF: {n:'Mifflin et al., Am J Clin Nutr 1990: A new predictive equation for resting energy expenditure', u:'https://pubmed.ncbi.nlm.nih.gov/2305711/', r:'قُرئ الملخص'},
+  ACSMF: {n:'ACSM position stand: Exercise and fluid replacement (Sawka et al., 2007)', u:'https://pubmed.ncbi.nlm.nih.gov/17277604/', r:'قُرئ الملخص فقط'},
+  SDA: {n:'Sports Dietitians Australia position statement: Sports nutrition for the adolescent athlete (2014)', u:'https://pubmed.ncbi.nlm.nih.gov/24668620/', r:'قُرئت مقتطفات من نتائج البحث وليس النص الكامل'},
+  USDA: {n:'USDA FoodData Central, SR Legacy (April 2018 CSV release)', u:'https://fdc.nal.usda.gov/download-datasets', r:'نُزّلت الملفات وقيم الأطعمة منها مباشرة'},
+  ODSFE: {n:'NIH ODS: Iron, Health Professional fact sheet', u:'https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/', r:'قُرئت الصفحة (الجزء المتاح)'},
+  ODSCA: {n:'NIH ODS: Calcium, Health Professional fact sheet', u:'https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/', r:'قُرئت الصفحة (الجزء المتاح)'},
+  ODSD: {n:'NIH ODS: Vitamin D, Health Professional fact sheet', u:'https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/', r:'قُرئت مقتطفات فقط (جدول المقررات)'},
+  OSM: {n:'OpenStax Anatomy and Physiology 2e, 24.1 Overview of Metabolic Reactions', u:'https://openstax.org/books/anatomy-and-physiology-2e/pages/24-1-overview-of-metabolic-reactions', r:'قُرئت الصفحة كاملة'},
+  PAL: {n:'عوامل النشاط 1.2-1.9: عرف شائع في الحاسبات (غير مرجع رسمي). مثال: pressbooks.calstate.edu', u:'https://pressbooks.calstate.edu/nutritionandfitness/chapter/estimating-energy-expenditure/', r:'قُرئت الصفحة، وهي كتاب جامعي وليست موقف جمعية علمية'}
+};
+
+var MODULES = [
+ {id:'m1',ar:'أساسيات التغذية البشرية',en:'Human Nutrition Basics',l:['L1']},
+ {id:'m2',ar:'الكربوهيدرات',en:'Carbohydrates',l:['L2']},
+ {id:'m3',ar:'البروتين',en:'Protein',l:['L3']},
+ {id:'m4',ar:'الدهون',en:'Fats',l:['L4']},
+ {id:'m5',ar:'الفيتامينات والمعادن',en:'Vitamins & Minerals',l:['L12']},
+ {id:'m6',ar:'الماء والترطيب',en:'Hydration',l:['L6']},
+ {id:'m7',ar:'الطاقة والسعرات الحرارية',en:'Energy & Calories',l:['L5']},
+ {id:'m8',ar:'التمثيل الغذائي',en:'Metabolism',l:['L15']},
+ {id:'m9',ar:'التغذية قبل التمرين وأثناءه وبعده',en:'Pre / During / Post Exercise',l:['L7']},
+ {id:'m10',ar:'التغذية والاستشفاء الرياضي',en:'Nutrition & Recovery',l:['L8']},
+ {id:'m11',ar:'تغذية لاعب كرة القدم',en:'Football Nutrition',l:['L9']},
+ {id:'m12',ar:'التغذية حسب العمر',en:'Nutrition by Age',l:['L10']},
+ {id:'m13',ar:'التغذية في فترات المنافسات',en:'Competition Periods',l:['L13']},
+ {id:'m14',ar:'التغذية في أيام الراحة',en:'Rest-Day Nutrition',l:['L14']},
+ {id:'m15',ar:'أساسيات المكملات الغذائية',en:'Supplement Basics',l:['L11']}
+];
+
+var LESSONS = {
+L1:{ar:'أساسيات التغذية: ما الذي يقوله الدليل العام؟',en:'Healthy diet basics',lvl:'مبتدئ',
+ simple:'الأكل الجيد يقوم على أطعمة قليلة التصنيع: خضار وفاكهة وبقوليات ومكسرات وحبوب كاملة. المطلوب تقليل السكر الحر والملح والدهون المشبعة. اللاعب يحتاج هذا الأساس أولا، ثم تأتي تفاصيل الرياضة فوقه.',
+ def:'وفق منظمة الصحة العالمية، النظام الصحي يقوم على أطعمة قليلة المعالجة وقليلة الدهون غير الصحية والسكر الحر والصوديوم.',
+ terms:[['Free sugars','سكريات حرة','فري شوجرز'],['Dietary fibre','ألياف غذائية','دايتري فايبر'],['Saturated fat','دهون مشبعة','ساتشوريتد فات']],
+ fb:'لاعب يتناول وجباته من الأرز والدجاج والخضار والفاكهة يغطي الأساس. إضافة مشروب رياضي أو مكمل لا تعوض غياب هذا الأساس.',
+ prac:'اكتب ما أكلته أمس وقارنه بالأرقام: 400 جم فاكهة وخضار على الأقل يوميا، و25 جم ألياف على الأقل لمن تجاوز 10 سنوات.',
+ mist:['اعتبار المكملات بديلا عن الوجبات.','شرب العصائر بكثرة على أنها فاكهة (العصير يحتوي سكريات حرة).'],
+ quiz:[{q:'كم الحد الأدنى اليومي من الفاكهة والخضار لمن تجاوز 10 سنوات وفق WHO؟',o:['100 جم','250 جم','400 جم'],a:2,e:'WHO: 400 جم على الأقل يوميا لمن تجاوز 10 سنوات.'},
+       {q:'السكر الحر يجب أن يكون أقل من أي نسبة من الطاقة اليومية؟',o:['أقل من 10%','أقل من 40%','لا حد'],a:0,e:'WHO: أقل من 10% من الطاقة، وخفضها إلى 5% أو أقل قد يضيف فائدة.'}],
+ refs:[['WHO','400 جم فاكهة وخضار، 25 جم ألياف، السكر الحر أقل من 10% من الطاقة، الدهون 15% كحد أدنى حتى 30% من الطاقة للبالغين، المشبعة أقل من 10%.']]},
+L2:{ar:'الكربوهيدرات: وقود اللعب',en:'Carbohydrates',lvl:'مبتدئ',
+ simple:'الكربوهيدرات هي الوقود الأساسي للعضلة في الجري السريع والمجهود العالي. مخزونها في الجسم محدود (الجليكوجين)، لذلك يحتاج اللاعب أن يملأه قبل المباراة ويعوضه بعدها.',
+ def:'الجليكوجين هو شكل تخزين الكربوهيدرات في العضلات والكبد. في مباراة كرة القدم تساهم الكربوهيدرات بنحو 60-70% من إمداد الطاقة (UEFA).',
+ terms:[['Glycogen','جليكوجين','جلايكوجين'],['Carbohydrate','كربوهيدرات','كاربوهايدريت'],['Glycaemic index','المؤشر الجلايسيمي','جلايسيمك إندكس']],
+ fb:'يوم قبل المباراة (MD-1) التدريب خفيف، ومع ذلك تقترح UEFA كربوهيدرات لا تقل عن 6-8 جم/كجم من وزن الجسم لرفع مخزون الجليكوجين. في أيام التدريب العادية يكفي غالبا 3-6 جم/كجم يوميا.',
+ prac:'لاعب 70 كجم: يوم قبل المباراة 6-8 جم/كجم يعني 420-560 جم كربوهيدرات في اليوم. الحاسبة في قسم الأدوات تحسب لك هذا مع الخطوات.',
+ mist:['تجاهل الكربوهيدرات يوم قبل المباراة.','الاكتفاء بوجبة واحدة كبيرة بدل توزيعها على اليوم.'],
+ quiz:[{q:'كمية الكربوهيدرات المقترحة يوم قبل المباراة وفق UEFA؟',o:['1-2 جم/كجم','6-8 جم/كجم على الأقل','لا توصية'],a:1,e:'UEFA: لا تقل عن 6-8 جم/كجم.'},
+       {q:'ما شكل تخزين الكربوهيدرات في العضلة؟',o:['جليكوجين','كوليسترول','كرياتين'],a:0,e:'الجليكوجين هو شكل التخزين في العضلات والكبد.'}],
+ refs:[['UEFA','الكربوهيدرات تساهم بنحو 60-70% من الطاقة في المباراة؛ MD-1: 6-8 جم/كجم على الأقل؛ أيام التدريب: 3-6 جم/كجم قد تكفي.'],['TIM','المخزون يُعظَّم بنظام عالي الكربوهيدرات 8-12 جم/كجم/يوم في ظروف الجهد العالي جدا؛ هذا أعلى من احتياج لاعب كرة القدم المعتاد.']]},
+L3:{ar:'البروتين: بناء وإصلاح الأنسجة',en:'Protein',lvl:'مبتدئ',
+ simple:'التدريب يجهد العضلات والأوتار، والبروتين يساعد في إصلاحها وبنائها. المهم إجمالي ما تأكله في اليوم وتوزيعه على الوجبات، وليس مكملا بعينه.',
+ def:'توصي UEFA للاعبين بنحو 1.6-2.2 جم/كجم/يوم، وبـ3-4 وجبات بروتينية بما لا يقل عن 0.4 جم/كجم لكل وجبة. موقف ISSN: جرعة 20-40 جم (0.25-0.40 جم/كجم) كل 3-4 ساعات.',
+ terms:[['Muscle protein synthesis (MPS)','تخليق بروتين العضلة','ماسل بروتين سينثيسيس'],['Leucine','ليوسين','ليوسين'],['RDA','المقرر الغذائي اليومي','آر دي إيه']],
+ fb:'لاعب 70 كجم: 1.6-2.2 جم/كجم يعني نحو 112-154 جم يوميا، ويمكن الوصول إليها من غذاء مختلط (دجاج وبيض وزبادي وعدس) إذا كانت الطاقة كافية.',
+ prac:'وزّع البروتين على 3-4 وجبات وأضف وجبة بروتين قبل النوم عند الحاجة. راجع قاعدة الأطعمة لمعرفة بروتين كل صنف.',
+ mist:['الاعتماد على وجبة واحدة ضخمة.','الاعتقاد أن البروتين المضاف يعوض قلة الطاقة الكلية.'],
+ quiz:[{q:'أي مدى من البروتين اليومي تذكره UEFA للاعبين؟',o:['0.4-0.8 جم/كجم','1.6-2.2 جم/كجم','3-4 جم/كجم'],a:1,e:'UEFA: حتى 1.6-2.2 جم/كجم/يوم تحسّن التكيف مع التدريب.'},
+       {q:'وفق التحليل التجميعي (Morton 2018) زيادة البروتين فوق نحو كم جم/كجم لا تضيف مكسبا إضافيا في الكتلة الخالية من الدهون؟',o:['0.8','1.6','4.0'],a:1,e:'النتيجة: الزيادة فوق نحو 1.6 جم/كجم/يوم لا تضيف مكسبا إضافيا مع التمرين المقاوم.'}],
+ refs:[['UEFA','1.6-2.2 جم/كجم؛ 3-4 وجبات؛ 0.4 جم/كجم للوجبة؛ بروتين قبل النوم حوالي 0.4 جم/كجم.'],['TIM','20-40 جم (0.25-0.40 جم/كجم) كل 3-4 ساعات؛ بروتين عالي الجودة خلال ساعتين بعد التمرين يحفز تخليق البروتين.'],['PROT','49 دراسة، 1863 مشاركا؛ الزيادة فوق 1.6 جم/كجم/يوم لا تضيف مكسبا إضافيا في الكتلة الخالية من الدهون.']]},
+L4:{ar:'الدهون: ما الحد المناسب؟',en:'Fats',lvl:'مبتدئ',
+ simple:'الدهون ضرورية للجسم، لكن النوع والكمية مهمان. الأفضل أن تأتي من المصادر غير المشبعة مثل الزيوت النباتية والمكسرات والسمك.',
+ def:'WHO: الحد الأدنى للبالغين 15% من الطاقة من الدهون، والحد الأعلى 30% أو أكثر حسب الحالة، والمشبعة أقل من 10% والمتحولة أقل من 1%.',
+ terms:[['Saturated fat','دهون مشبعة','ساتشوريتد فات'],['Trans fat','دهون متحولة','ترانس فات'],['Unsaturated fat','دهون غير مشبعة','أنساتشوريتد فات']],
+ fb:'في مباريات كرة القدم يأتي معظم وقود الجهد العالي من الكربوهيدرات (60-70% من الطاقة، UEFA)، لذلك لا تُختزل الدهون في "عدو" ولا تُستخدم كبديل للكربوهيدرات يوم المباراة. دور الدهون هنا طاقة عامة وجودة غذاء.',
+ prac:'احسب نسبة الدهون من طاقتك: جم الدهون × 9 ÷ إجمالي السعرات. الحاسبة تعرضها.',
+ mist:['خفض الدهون إلى أقل من 15% من الطاقة.','إهمال جودة الدهون والتركيز على الكمية فقط.'],
+ quiz:[{q:'أقل نسبة من الطاقة تأتي من الدهون للبالغين وفق WHO؟',o:['5%','15%','50%'],a:1,e:'WHO: 15% كحد أدنى.'}],
+ refs:[['WHO','15% حد أدنى و30% كحد أعلى عام، مشبعة أقل من 10%، متحولة أقل من 1%.']]},
+L5:{ar:'الطاقة والسعرات: كيف نقدّر الاحتياج؟',en:'Energy, BMR and TDEE',lvl:'متوسط',
+ simple:'جسمك يحرق طاقة وأنت ساكن (BMR) وأكثر مع الحركة والتمرين. المعادلات تعطي تقديرا فقط، وقد يختلف الرقم الحقيقي عنه بمئات السعرات.',
+ def:'معادلة Mifflin-St Jeor: للرجال BMR = 10×الوزن(كجم) + 6.25×الطول(سم) − 5×العمر + 5، وللنساء −161 بدل +5. اشتُقت من 498 شخصا أعمارهم 19-78 سنة.',
+ terms:[['BMR','معدل الأيض الأساسي','بي إم آر'],['TDEE','إجمالي الطاقة اليومية','تي دي إي إي'],['Physical Activity Level (PAL)','مستوى النشاط البدني','فيزيكال أكتيفيتي ليفل']],
+ fb:'لاعب بالغ يتدرب 5 أيام أسبوعيا: يختار عامل نشاط يقارب نمط حياته. لكن لاعب كرة قدم ناشئ (أقل من 18) لا تُستخدم معه هذه الحاسبة.',
+ prac:'جرّب حاسبة BMR/TDEE في قسم الأدوات، وانظر المجال الذي تعرضه بدل رقم واحد.',
+ mist:['اعتبار الرقم احتياجا طبيا دقيقا.','استخدام معادلات البالغين مع الأطفال.'],
+ quiz:[{q:'على أي فئة عمرية اشتُقت معادلة Mifflin-St Jeor؟',o:['أطفال','19-78 سنة','رياضيون نخبة فقط'],a:1,e:'498 شخصا بين 19 و78 سنة.'}],
+ refs:[['MIF','المعادلة وعينة الاشتقاق (498 شخصا، 19-78 سنة).'],['PAL','عوامل النشاط 1.2-1.9 هي عرف شائع، وليست موقفا رسميا لجمعية علمية.']]},
+L6:{ar:'الماء والترطيب',en:'Hydration',lvl:'متوسط',
+ simple:'العرق يُفقد الماء والصوديوم، ومعدله يختلف كثيرا من لاعب لآخر. الهدف ألا ينزل وزنك أثناء التمرين أكثر من 2-3% بسبب فقد الماء، وألا تشرب أكثر مما تفقد.',
+ def:'ACSM: الهدف من الشرب أثناء التمرين منع الجفاف المفرط (أكثر من 2% من وزن الجسم) وتغيرات الإلكتروليتات. UEFA: معدل العرق في لاعبي الرجال تراوح بين 0.5 و2.5 لتر/ساعة، والتوجيه ألا يتجاوز العجز 2-3% من وزن ما قبل التمرين.',
+ terms:[['Hydration','ترطيب','هايدريشن'],['Sweat rate','معدل التعرق','سويت ريت'],['Electrolytes','إلكتروليتات','إلكتروليتس'],['Euhydration','توازن السوائل الطبيعي','يوهايدريشن']],
+ fb:'قبل المباراة بـ2-4 ساعات: 5-7 مل/كجم من السوائل (لاعب 70 كجم: 350-490 مل) ولون بول أصفر فاتح.',
+ prac:'قس وزنك قبل التمرين وبعده بدون ملابس مبللة. استخدم حاسبة فقد السوائل في الأدوات.',
+ mist:['الانتظار حتى العطش الشديد.','شرب كميات أكبر من الفقد (زيادة الوزن بعد التمرين).'],
+ quiz:[{q:'ما نسبة فقد وزن الجسم التي يبدأ عندها الجفاف المفرط وفق ACSM؟',o:['أكثر من 2%','0.1%','10%'],a:0,e:'ACSM: منع فقد أكثر من 2% من وزن الجسم.'},
+       {q:'كم مل/كجم قبل المباراة بـ2-4 ساعات وفق UEFA؟',o:['1-2','5-7','15-20'],a:1,e:'UEFA: 5-7 مل/كجم.'}],
+ refs:[['ACSMF','الشرب أثناء التمرين لمنع فقد أكثر من 2% من وزن الجسم؛ برامج مخصصة لأن العرق يختلف بين الأفراد؛ قياس الوزن قبل وبعد.'],['UEFA','0.5-2.5 لتر/ساعة؛ 2-3%؛ 5-7 مل/كجم قبل المباراة بـ2-4 ساعات.']]},
+L7:{ar:'التغذية قبل التمرين وأثناءه وبعده',en:'Pre, during and post exercise',lvl:'متوسط',
+ simple:'قبل المباراة: وجبة غنية بالكربوهيدرات قبلها بـ3-4 ساعات. أثناءها: كربوهيدرات وسوائل. بعدها: تعويض الكربوهيدرات والبروتين والسوائل.',
+ def:'UEFA: وجبة 1-3 جم/كجم كربوهيدرات قبل ضربة البداية بـ3-4 ساعات؛ 30-60 جم كربوهيدرات بعد الإحماء وعند الشوط الأول؛ بعد المباراة نحو 1 جم/كجم/ساعة لمدة 4 ساعات.',
+ terms:[['Pre-match meal','وجبة ما قبل المباراة','بري ماتش ميل'],['Recovery','استشفاء','ريكفري'],['Match day (MD)','يوم المباراة','ماتش داي']],
+ fb:'لاعب 70 كجم: وجبة قبل المباراة بـ3-4 ساعات فيها 70-210 جم كربوهيدرات (مثلا أرز ومكرونة وخبز وموز).',
+ prac:'جرّب مصمم الوجبات واختر "قبل المباراة"، وأضف الأصناف وانظر مجموع الكربوهيدرات بالنسبة لوزنك.',
+ mist:['الأكل قبل المباراة بساعة بوجبة كبيرة.','نسيان وجبة التعويض بعد المباراة.'],
+ quiz:[{q:'متى تكون وجبة ما قبل المباراة وفق UEFA؟',o:['قبلها بـ3-4 ساعات','بعدها','قبلها بدقيقة'],a:0,e:'UEFA: وجبة غنية بالكربوهيدرات 1-3 جم/كجم قبل ضربة البداية بـ3-4 ساعات.'}],
+ refs:[['UEFA','1-3 جم/كجم قبل المباراة بـ3-4 ساعات؛ 30-60 جم كربوهيدرات عند الإحماء والاستراحة؛ 1 جم/كجم/ساعة بعد المباراة لـ4 ساعات.'],['TIM','أكثر من 60 دقيقة عالية الشدة: 30-60 جم كربوهيدرات/ساعة.']]},
+L8:{ar:'التغذية والاستشفاء',en:'Nutrition and recovery',lvl:'متوسط',
+ simple:'الاستشفاء هو تعويض مخزون الجليكوجين وإصلاح العضلات وإعادة السوائل. الأمر يحتاج كربوهيدرات وبروتين وسوائل وملحا.',
+ def:'ISSN: إذا كان وقت التعويض قصيرا (أقل من 4 ساعات) يوصى بكربوهيدرات 1.2 جم/كجم/ساعة، أو كربوهيدرات 0.8 جم/كجم/ساعة مع بروتين 0.2-0.4 جم/كجم/ساعة.',
+ terms:[['Glycogen resynthesis','إعادة بناء الجليكوجين','جلايكوجين ريسينثيسيس'],['Muscle damage','تلف عضلي','ماسل دامج']],
+ fb:'مباراتان خلال يومين: الاستشفاء السريع أهم، وUEFA تشير إلى أن لاعبين كثيرين لا يحققون هدف الكربوهيدرات بعد مباريات المساء.',
+ prac:'جهّز وجبة أو مشروبا جاهزا لغرفة الملابس قبل المباراة.',
+ mist:['تأجيل الأكل بعد المباراة ساعات.','التركيز على البروتين فقط.'],
+ quiz:[{q:'ما هدف الكربوهيدرات بعد المباراة وفق UEFA؟',o:['نحو 1 جم/كجم/ساعة لـ4 ساعات','لا شيء','10 جم/كجم'],a:0,e:'UEFA: نحو 1 جم/كجم/ساعة لمدة 4 ساعات.'}],
+ refs:[['TIM','1.2 جم/كجم/ساعة أو 0.8 كربوهيدرات مع 0.2-0.4 بروتين؛ ما يزال هناك أسئلة غير محسومة حول التوقيت الدقيق.'],['UEFA','1 جم/كجم/ساعة لـ4 ساعات؛ 6-8 جم/كجم في اليوم التالي للمباراة.']]},
+L9:{ar:'تغذية لاعب كرة القدم',en:'Football nutrition',lvl:'متقدم',
+ simple:'متطلبات كرة القدم عالية: ركض وتغيير اتجاه وقفز واحتكاك. التغذية تُبنى حول يوم المباراة وأيام التدريب، وتختلف من لاعب لآخر، والمركز وحده لا يحدد الاحتياج.',
+ def:'UEFA: اللاعب في المباراة يعمل بمتوسط 85% من أقصى معدل ضربات القلب و70% من VO2max، بإنفاق طاقة نحو 1300-1600 سعر في المباراة، وإجمالي يوم المباراة نحو 3500 سعر (تقديرات).',
+ terms:[['VO2max','الحد الأقصى لاستهلاك الأكسجين','في أو تو ماكس'],['Match day','يوم المباراة','ماتش داي'],['Goalkeeper','حارس مرمى','جول كيبر']],
+ fb:'التوصيات: MD-1: 6-8 جم/كجم كربوهيدرات؛ يوم المباراة: 1-3 جم/كجم قبل البداية بـ3-4 ساعات؛ بروتين 1.6-2.2 جم/كجم يوميا؛ ترطيب 5-7 مل/كجم قبلها.',
+ prac:'استخدم حاسبة الاحتياجات لعرض سيناريو يوم تدريب مقابل يوم قبل المباراة.',
+ mist:['افتراض أن حارس المرمى والمهاجم لهما نفس الاحتياج أو أن المركز يحدد كل شيء.','تعميم توصيات النخبة على الهواة.'],
+ quiz:[{q:'هل يحدد المركز وحده احتياج اللاعب؟',o:['نعم','لا','فقط للحارس'],a:1,e:'UEFA تذكر أن الاحتياجات تختلف بين الأفراد وأن أبحاث الحراس شبه معدومة، فلا نفترض أن المركز وحده يحدد الاحتياج.'}],
+ refs:[['UEFA','تقديرات الطاقة، 6-8 جم/كجم، 1-3 جم/كجم، 1.6-2.2 جم/كجم؛ لا توجد دراسات خاصة بالحراس؛ الأدلة الخاصة بكرة القدم محدودة، والنساء أقل دراسة.']]},
+L10:{ar:'تغذية البراعم والناشئين',en:'Youth athlete nutrition',lvl:'متوسط',
+ simple:'اللاعب الصغير ما زال ينمو، وطاقته تذهب للنمو والتدريب معا. لا تُستخدم معه أنظمة تخسيس أو مكملات، ولا تُحكم صحته بالوزن أو BMI وحدهما. دور الأسرة والمدرب أن يشجعا الأكل المتوازن.',
+ def:'موقف Sports Dietitians Australia (2014): لدى الرياضيين المراهقين احتياجات فريدة بسبب التدريب مع النمو؛ ويرون أن المكملات لتحسين الأداء غير مناسبة وغير ضرورية للمراهقين.',
+ terms:[['Adolescent athlete','لاعب مراهق','أدوليسنت أثليت'],['Growth','نمو','جروث'],['Biological maturation','النضج البيولوجي','بايولوجيكال ماتشورايشن']],
+ fb:'طفلان بنفس العمر والمركز قد يختلفان في النضج والاحتياج. لا تطبّق على أحدهما خطة الآخر.',
+ prac:'الأولوية لانتظام الوجبات، وسوائل مناسبة (ماء ولبن) قبل وأثناء وبعد النشاط، وحصة كافية بعد التدريب. اذهب لمختص عند فقد وزن غير مقصود أو تعب مستمر أو حمية صارمة أو دوخة (علامات تستدعي الرجوع لطبيب أو أخصائي تغذية؛ هذه صياغتي التعليمية وليست نصا منقولا).',
+ mist:['إعطاء ناشئ مكملا لأن الكبار يستخدمونه.','حساب احتياجه بمعادلة بالغ.','لوم الطفل على وزنه.'],
+ quiz:[{q:'موقف SDA من مكملات تحسين الأداء للمراهقين؟',o:['ضرورية','غير مناسبة وغير ضرورية','مفيدة للجميع'],a:1,e:'نص الموقف: غير مناسبة وغير ضرورية لتحسين الأداء.'},
+       {q:'هل نحسب احتياج الناشئ بمعادلة البالغ مباشرة؟',o:['نعم','لا','أحيانا بلا قيود'],a:1,e:'لا، بسبب اختلاف النمو والنضج.'}],
+ refs:[['SDA','وردت في النتائج: احتياجات فريدة، كالسيوم 1300 ملجم/يوم للمراهقين، سوائل باردة (ماء، لبن)، المكملات غير مناسبة لتحسين الأداء، دهون وفق إرشادات الصحة العامة.']]},
+L11:{ar:'أساسيات المكملات الغذائية',en:'Supplement basics',lvl:'متوسط',
+ simple:'المكمل يضاف إلى الغذاء ولا يعوضه. بعض المكملات لها أدلة جيدة (الكرياتين، الكافيين لدى البالغين) وكثير منها ضعيف الأدلة. المنتجات المركبة يصعب الحكم على أمانها لأن البحث يدرس مكونات منفردة.',
+ def:'NIH ODS: كثير من مكملات الأداء متعددة المكونات، بينما أغلب الأبحاث على مكونات منفردة، فلا يمكن توقع تأثير المزيج وأمانه ما لم تُجرَ تجارب عليه.',
+ terms:[['Dietary supplement','مكمل غذائي','دايتري سابلمنت'],['Ergogenic aid','مساعد على الأداء','إرجوجينك إيد'],['Placebo','دواء وهمي','بلاسيبو']],
+ fb:'لاعب شاب يسأل عن "حارق دهون" أو "منشط": ابدأ بسؤاله عن نومه وأكله. لا ينصح التطبيق بشراء أي مكمل.',
+ prac:'قبل أي مكمل: اسأل طبيبا أو أخصائي تغذية رياضية، وراجع قواعد مكافحة المنشطات المعتمدة لبطولتك.',
+ mist:['الظن أن الطبيعي أو المباع في صيدلية آمن دائما.','تجربة مزيج من المكملات دون إشراف.'],
+ quiz:[{q:'ما تحذير NIH بخصوص المنتجات متعددة المكونات؟',o:['آمنة دائما','لا يمكن توقع تأثير المزيج وأمانه دون تجارب','أفضل من المفرد'],a:1,e:'أغلب الأبحاث على مكونات منفردة.'}],
+ refs:[['ODS','متعددة المكونات؛ دراسات على رياضيين مدربين غالبا؛ جدول المكونات.'],['ADA','المكملات جزء من إرشادات لكن الإحالة لأخصائي تغذية رياضية.']]}
+,
+L12:{ar:'الفيتامينات والمعادن: الحديد والكالسيوم وفيتامين D',en:'Vitamins and minerals for athletes',lvl:'متوسط',
+ simple:'الفيتامينات والمعادن مطلوبة بكميات صغيرة، ونقصها يضعف الأداء. هنا ثلاثة أمثلة موثقة: الحديد والكالسيوم وفيتامين D. الأصل أن تأتي من الغذاء، ولا تُؤخذ كمكملات إلا بنصيحة الطبيب بعد فحص.',
+ def:'وفق NIH ODS: المقررات الغذائية (RDA) للحديد من 8 إلى 27 ملجم للبالغين حسب العمر والجنس والحمل، وتزيد 1.8 مرة لمن يتبعون نظاما نباتيا لأن حديد اللحوم أسهل امتصاصا. الكالسيوم من 1000 إلى 1200 ملجم للبالغين و1300 ملجم لمن بين 9 و18 سنة. فيتامين D من 15 إلى 20 ميكروجرام (600-800 وحدة دولية) للبالغين.',
+ terms:[['Iron','حديد','آيرن'],['Calcium','كالسيوم','كالسيوم'],['Vitamin D','فيتامين د','فايتامن دي'],['Iron-deficiency anemia','أنيميا نقص الحديد','آيرن ديفيشنسي أنيميا']],
+ fb:'نقص الحديد قد يسبب تعبا وضعف تركيز وتراجعا في الأداء الرياضي (ODS). اللاعب المتعب باستمرار يحتاج فحصا طبيا، لا مكملا من تلقاء نفسه.',
+ prac:'اربط الأطعمة بالعناصر: عدس وفول وبقوليات وسبانخ (حديد غير هيمي)، ولبن وزبادي وجبن (كالسيوم). في قاعدة الأطعمة ابحث عن الحديد والكالسيوم لكل صنف.',
+ mist:['أخذ حديد أو فيتامين د بجرعات عالية دون فحص.','الظن أن "المزيد أفضل".'],
+ quiz:[{q:'لماذا ترتفع احتياجات الحديد 1.8 مرة لمن يتبعون نظاما نباتيا؟',o:['لأن حديد اللحوم أسهل امتصاصا','لأن الخضار تحتوي حديدا أقل من الصفر','بلا سبب'],a:0,e:'ODS: حديد اللحوم (الهيمي) أكثر توافرا حيويا من حديد النبات.'}],
+ refs:[['ODSFE','RDA للحديد من 8 إلى 27 ملجم للبالغين؛ 1.8 ضعف لمن يتبع نظاما نباتيا؛ نقص الحديد يضعف الأداء البدني.'],['ODSCA','الكالسيوم 1000-1200 ملجم للبالغين، و1300 ملجم لمن بين 9 و18 سنة.'],['ODSD','فيتامين D: 15-20 ميكروجرام (600-800 وحدة) للبالغين.']]},
+L13:{ar:'التغذية في فترات المنافسات والمباريات المتتالية',en:'Congested fixtures and competition periods',lvl:'متقدم',
+ simple:'عندما تتوالى المباريات يضيق وقت الاستشفاء. الأولويات: كربوهيدرات كافية بعد المباراة وفي الأيام التالية، بروتين موزع، وسوائل. وحتى تكون الصورة واضحة: الأدلة الخاصة بكرة القدم محدودة.',
+ def:'UEFA: بعد المباراة نحو 1 جم/كجم/ساعة كربوهيدرات لمدة 4 ساعات، ثم 6-8 جم/كجم خلال 24 ساعة بعد المباراة (MD+1)، وتستمر حتى 48-72 ساعة في الجداول المزدحمة. لتحسين تخليق البروتين: وجبات تحقق 20-25 جم بروتين عالي الجودة كل 3-4 ساعات.',
+ terms:[['Congested fixtures','مباريات متتالية','كونجستد فيكستشرز'],['MD+1','اليوم التالي للمباراة','إم دي بلس وان'],['Muscle damage','تلف عضلي','ماسل دامج']],
+ fb:'لاعب لعب مساء ولديه مباراة بعد يومين: UEFA تذكر أن لاعبين كثيرين لا يحققون هدف الكربوهيدرات بعد مباريات المساء، وأن تخليق الجليكوجين يضعف مع وجود تلف عضلي، وقد يلزم أكثر من المعتاد.',
+ prac:'جهّز وجبات جاهزة في غرفة الملابس وفي الطريق للبيت، ولا تؤجل أول وجبة. راجع حاسبة الماكرو لسيناريو MD-1.',
+ mist:['تأجيل الأكل بعد مباراة المساء.','الاعتماد على الكحول للاسترخاء بعد المباراة (UEFA: يضعف التعويض والترطيب).','تجربة أطعمة جديدة يوم المباراة.'],
+ quiz:[{q:'كم تستمر 6-8 جم/كجم كربوهيدرات بعد المباراة في الجداول المزدحمة وفق UEFA؟',o:['حتى 48-72 ساعة','ساعة واحدة','لا حاجة'],a:0,e:'UEFA: حتى 48-72 ساعة في الجداول المزدحمة.'},
+       {q:'ما تأثير الكحول على الاستشفاء وفق UEFA؟',o:['يحسنه','قد يضعف التعويض والترطيب','لا أثر'],a:1,e:'UEFA: يضعف بناء الجليكوجين والبروتين وإعادة الترطيب.'}],
+ refs:[['UEFA','1 جم/كجم/ساعة، 6-8 جم/كجم لـ24 ساعة وحتى 48-72 ساعة في الجداول المزدحمة، 20-25 جم بروتين كل 3-4 ساعات، لاعبون لا يحققون الهدف بعد مباريات المساء، الكحول يضعف الاستشفاء.']]},
+L14:{ar:'أيام التدريب الخفيف والراحة',en:'Training days and rest days',lvl:'متوسط',
+ simple:'احتياجك يتغير مع حمل اليوم: يوم مباراة أو تدريب ثقيل يحتاج وقودا أكثر من يوم خفيف. الأدلة تقول إن لا قاعدة واحدة، بل مقياس متدرج. ولا يملك التطبيق رقما موثقا ليوم الراحة الكامل.',
+ def:'UEFA: حمل التدريب أقل من المباراة (مسافة أقل من 7 كم مقابل 10-13 كم تقريبا)، وقد تكفي كربوهيدرات 3-6 جم/كجم في يوم تدريب عادي. الاحتياج اليومي يعمل على مقياس متدرج 3-8 جم/كجم حسب السيناريو. بروتين 1.6-2.2 جم/كجم يوميا للاعبين.',
+ terms:[['Training load','حمل التدريب','ترينينج لود'],['Periodisation','التدريج','بيريودايزيشن'],['Rest day','يوم راحة','ريست داي']],
+ fb:'في أسبوع به مباراة واحدة، يوم التدريب الخفيف قبل المباراة يتحول إلى MD-1 فترفع الكربوهيدرات (6-8 جم/كجم على الأقل)، بينما يوم تدريب عادي بعيد عن المباراة قد يكفيه 3-6 جم/كجم.',
+ prac:'أدخل وزنك في حاسبة الماكرو وجرب "يوم تدريب" ثم "MD-1" وقارن. لأيام الراحة الكاملة استشر أخصائي تغذية رياضية.',
+ mist:['أكل نفس الكمية كل يوم بغض النظر عن حمل التدريب.','خفض الأكل بشدة في يوم الراحة لأنه "لا تدريب".'],
+ quiz:[{q:'ما المدى المتدرج للكربوهيدرات اليومية وفق UEFA؟',o:['3-8 جم/كجم','20-30 جم/كجم','لا يوجد'],a:0,e:'UEFA: مقياس متدرج 3-8 جم/كجم/يوم حسب السيناريو.'}],
+ refs:[['UEFA','حمل التدريب أقل من المباراة؛ 3-6 جم/كجم قد تكفي؛ مقياس 3-8 جم/كجم؛ بروتين 1.6-2.2 جم/كجم. لا رقم خاص بيوم الراحة في الجزء الذي قُرئ.']]}
+
+,L15:{ar:'التمثيل الغذائي: الهدم والبناء وATP',en:'Metabolism: catabolism, anabolism and ATP',lvl:'متوسط',
+ simple:'التمثيل الغذائي هو كل التفاعلات الكيميائية في الجسم. جزء يهدم الغذاء لإنتاج طاقة (هدم)، وجزء يستخدم هذه الطاقة لبناء مواد جديدة (بناء). الطاقة تُخزَّن مؤقتا في جزيء اسمه ATP تستخدمه العضلة وكل خلية.',
+ def:'وفق OpenStax: الأيض هو مجموع التفاعلات في الهدم (catabolism) والبناء (anabolism). التفاعلات الهدمية تكسر الجزيئات الكبيرة وتطلق طاقتها، ونحو 40% من الطاقة الناتجة تنتقل مباشرة إلى جزيء ATP. إذا زادت الطاقة المنتجة عن المستخدمة يخزن الجسم الفائض على شكل دهون.',
+ terms:[['Metabolism','التمثيل الغذائي','ميتابوليزم'],['Catabolism','هدم','كاتابوليزم'],['Anabolism','بناء','أنابوليزم'],['ATP','أدينوسين ثلاثي الفوسفات','إي تي بي']],
+ fb:'عندما يركض اللاعب بسرعة تستهلك العضلة ATP من تكسير الكربوهيدرات والدهون، والبروتين يستخدم في البناء والإصلاح. نقص الطاقة المزمن قد يدفع الجسم لاستخدام الأحماض الأمينية كوقود (وفق OpenStax في حالة الجوع المزمن).',
+ prac:'اربط هذا الدرس بدرس الطاقة: BMR وTDEE تقديران لما يصرفه الجسم، والتفاعلات الهدمية والبنائية هي ما يحدث وراء الرقم.',
+ mist:['الظن أن "الحرق" يعني فقد الدهون فقط.','اعتبار الأيض ثابتا لا يتغير بين الأشخاص.'],
+ quiz:[{q:'ما التفاعلات التي تطلق الطاقة من تكسير الجزيئات؟',o:['هدمية (Catabolic)','بنائية (Anabolic)','لا شيء'],a:0,e:'الهدم يطلق الطاقة، والبناء يستهلكها.'},
+       {q:'ما جزيء الطاقة المباشر في الخلية؟',o:['ATP','الكوليسترول','الليسين'],a:0,e:'ATP هو جزيء الطاقة في الخلية.'}],
+ refs:[['OSM','تعريف الأيض، الهدم والبناء، نحو 40% من الطاقة تنتقل لـATP، الكربوهيدرات أشيع مصدر للطاقة، تخزين الفائض كدهون.']]}
+};
+
+var GLOSS = [
+['Carbohydrate','كربوهيدرات','كاربوهايدريت','مغذٍّ كبير يمد العضلة بالوقود.'],
+['Protein','بروتين','بروتين','مغذٍّ كبير لبناء وإصلاح الأنسجة.'],
+['Fat','دهون','فات','مغذٍّ كبير يمد بالطاقة (9 سعرات/جم) ويحتاجه الجسم.'],
+['Glycogen','جليكوجين','جلايكوجين','شكل تخزين الكربوهيدرات في العضلات والكبد.'],
+['Calorie (kcal)','سعر حراري','كالوري','وحدة قياس الطاقة في الغذاء.'],
+['BMR','معدل الأيض الأساسي','بي إم آر','الطاقة التي يحتاجها الجسم في الراحة.'],
+['TDEE','إجمالي الطاقة اليومية','تي دي إي إي','الطاقة الكلية في اليوم بما فيها الحركة.'],
+['BMI','مؤشر كتلة الجسم','بي إم آي','الوزن (كجم) ÷ الطول² (م). مؤشر فحص وليس تشخيصا.'],
+['Hydration','ترطيب','هايدريشن','حالة توازن السوائل في الجسم.'],
+['Electrolytes','إلكتروليتات','إلكتروليتس','أملاح مثل الصوديوم تفقد مع العرق.'],
+['Sweat rate','معدل التعرق','سويت ريت','لتر عرق في الساعة تقريبا.'],
+['Ergogenic aid','مساعد على الأداء','إرجوجينك إيد','أي مادة أو وسيلة يُقال إنها ترفع الأداء.'],
+['Creatine','كرياتين','كرياتين','مركب في اللحم والسمك ويُباع مكملا.'],
+['Caffeine','كافيين','كافيين','منبه شائع ذو أثر على الأداء لدى البالغين.'],
+['Placebo','وهمي','بلاسيبو','علاج بلا مادة فعالة لقياس الأثر النفسي.'],
+['Meal timing','توقيت الوجبات','ميل تايمنج','موعد الأكل بالنسبة للتدريب.'],
+['Recovery','استشفاء','ريكفري','استعادة الجسم قدرته بعد الجهد.'],
+['Muscle protein synthesis','تخليق بروتين العضلة','ماسل بروتين سينثيسيس','بناء بروتينات عضلية جديدة.'],
+['RDA','المقرر الغذائي اليومي','آر دي إيه','كمية بروتين 0.8 جم/كجم في أوروبا حسب UEFA.'],
+['Dietary fibre','ألياف غذائية','دايتري فايبر','جزء نباتي لا يهضم؛ WHO: 25 جم على الأقل يوميا لمن تجاوز 10 سنوات.'],
+['Free sugars','سكريات حرة','فري شوجرز','سكريات مضافة وعسل وعصائر؛ أقل من 10% من الطاقة.'],
+['Saturated fat','دهون مشبعة','ساتشوريتد فات','أقل من 10% من الطاقة (WHO).'],
+['Euhydration','توازن السوائل','يوهايدريشن','حالة ترطيب طبيعية.'],
+['Dehydration','جفاف','ديهايدريشن','نقص ماء الجسم.'],
+['Adolescent','مراهق','أدوليسنت','بين 12 و18 سنة وفق تعريف SDA.'],
+['Doping','منشطات','دوبينج','مواد محظورة بقواعد مكافحة المنشطات.']
+];
+
+var QA = [
+{k:['بروتين','كم','يوميا'],q:'كم بروتين يحتاج لاعب كرة القدم؟',a:'توصي UEFA بنحو 1.6-2.2 جم/كجم/يوم للاعبين، موزعة على 3-4 وجبات (0.4 جم/كجم على الأقل لكل وجبة). هذا للبالغين المحترفين، وليس للناشئين.',l:'L3',c:'عالية (مصدر قرأته)'},
+{k:['كربوهيدرات','قبل','مباراة'],q:'كم كربوهيدرات قبل المباراة؟',a:'UEFA: يوم قبل المباراة 6-8 جم/كجم على الأقل، ويوم المباراة وجبة 1-3 جم/كجم قبل البداية بـ3-4 ساعات.',l:'L7',c:'عالية'},
+{k:['ماء','ترطيب','قبل'],q:'كم أشرب قبل المباراة؟',a:'UEFA: 5-7 مل/كجم قبل المباراة بـ2-4 ساعات، ولون بول أصفر فاتح.',l:'L6',c:'عالية'},
+{k:['جفاف','وزن','2%'],q:'متى يكون الجفاف مؤثرا؟',a:'ACSM تشير إلى منع فقد أكثر من 2% من وزن الجسم؛ وUEFA تقول 2-3% كمرجع، والحساسية تختلف بين اللاعبين.',l:'L6',c:'متوسطة (فروق بين المصدرين)'},
+{k:['كرياتين'],q:'هل الكرياتين مفيد؟',a:'مصدر ISSN يقول إنه يحسّن الأداء عالي الشدة المتقطع في دراسات كثيرة، مع تفاوت الاستجابة. لا يوصي هذا التطبيق به. للقاصرين: لا. استشر طبيبا.',l:'L11',c:'متوسطة'},
+{k:['كافيين'],q:'هل الكافيين يحسن الأداء؟',a:'موقف ISSN: فائدة صغيرة إلى متوسطة لدى البالغين عند جرعات 3-6 ملجم/كجم، مع أعراض جانبية ونوم وقلق عند بعض الأشخاص. للقاصرين غير مناسب في هذا التطبيق.',l:'L11',c:'متوسطة'},
+{k:['ناشئ','مكمل','طفل'],q:'هل يأخذ الناشئ مكملات؟',a:'موقف SDA: غير مناسبة وغير ضرورية لتحسين الأداء للمراهقين. المكمل لا يحل محل الأكل. تحدث مع طبيب.',l:'L10',c:'متوسطة (مقتطفات)'},
+{k:['bmi','وزن','مؤشر'],q:'هل BMI يكفي لتقييم لاعب؟',a:'لا. BMI مؤشر فحص، ولا يفرق بين العضل والدهون، ولا يُستخدم وحده مع الناشئين.',l:'L5',c:'عالية'},
+{k:['سكر','عصير'],q:'ما الحد الآمن للسكر؟',a:'WHO: السكر الحر أقل من 10% من الطاقة اليومية.',l:'L1',c:'عالية'},
+{k:['bmr','أيض','طاقة'],q:'كيف أقدر احتياجي من الطاقة؟',a:'معادلة Mifflin-St Jeor ثم عامل نشاط. النتيجة تقدير وقد تختلف بمئات السعرات. للبالغين فقط.',l:'L5',c:'متوسطة'},
+{k:['استشفاء','بعد'],q:'ماذا آكل بعد المباراة؟',a:'UEFA: نحو 1 جم/كجم/ساعة كربوهيدرات لمدة 4 ساعات، مع بروتين وسوائل.',l:'L8',c:'عالية'},
+{k:['نوم','بروتين','قبل'],q:'بروتين قبل النوم؟',a:'UEFA وISSN يشيران إلى فائدة محتملة لبروتين قبل النوم (حوالي 0.4 جم/كجم في وجبة)، والأدلة ما زالت مبدئية في كرة القدم.',l:'L3',c:'متوسطة'}
+];
+
+var CASES = [
+{t:'لاعب لديه تدريب مسائي',info:'لاعب بالغ 70 كجم، تدريب الساعة 7 مساء، يوم دراسي طويل.',task:'ماذا ترتب من وجبات قبل التدريب وبعده؟',model:'اعتمد على أن أيام التدريب العادية قد تكفيها كربوهيدرات 3-6 جم/كجم (UEFA). وجبة كربوهيدرات جيدة قبله بـ3-4 ساعات، وسائل، ثم وجبة بعده فيها بروتين وكربوهيدرات.',why:'الهدف مخزون جليكوجين جيد وتعويض بعد التمرين دون إفراط.',missing:'شدة التمرين ومدته، وهدف الوزن، وتوقيت النوم، وأي مرض.'},
+{t:'لاعب لديه مباراة صباحية',info:'لاعب 70 كجم، المباراة 10 صباحا.',task:'كيف تخطط العشاء والإفطار؟',model:'ارفع الكربوهيدرات في اليوم السابق (6-8 جم/كجم) ثم وجبة 1-3 جم/كجم قبل البداية بـ3-4 ساعات، أي نحو 6:00-7:00 صباحا، وسوائل 5-7 مل/كجم قبلها بـ2-4 ساعات.',why:'الإفطار المبكر الغني بالكربوهيدرات UEFA تذكر أن وجبة ما قبل المباراة مهمة لمخزون الكبد من الجليكوجين.',missing:'ما يتحمله اللاعب من طعام صباحا، وبرد أو حرارة.'},
+{t:'مباراتان في فترة قصيرة',info:'مباراتان خلال 24-48 ساعة.',task:'ما أولويات الاستشفاء؟',model:'كربوهيدرات نحو 1 جم/كجم/ساعة لأربع ساعات بعد المباراة الأولى (UEFA)، ثم 6-8 جم/كجم في اليوم التالي، وسوائل وأملاح حسب فقد العرق.',why:'الوقت قصير لإعادة بناء الجليكوجين.',missing:'مدة اللعب الفعلية، حرارة الجو، فرصة النوم والأكل.'},
+{t:'لاعب ناشئ يحتاج دعم النمو',info:'لاعب 13 سنة، يتدرب 3 أيام، وجباته غير منتظمة.',task:'ما النصائح التعليمية؟',model:'لا نحسب له خطة بمعادلات البالغين. نشجع الأكل المنتظم، حصة بعد التدريب، لبن وماء، فاكهة وخضار، وإشراك الأسرة. أي مكمل أو تقييد وزن مرفوض. نحيله لمختص إذا ظهرت علامات تعب أو فقد وزن.',why:'النمو والنضج يختلفان بين الأطفال (SDA).',missing:'مرحلة النضج، الطول والوزن عبر الزمن، التاريخ الصحي.'},
+{t:'لاعب يتدرب في أجواء حارة',info:'تدريب ظهرا في حرارة عالية.',task:'ما خطة الترطيب؟',model:'قِس معدل التعرق بالوزن قبل وبعد (حاسبة الأدوات). UEFA: 0.5-2.5 لتر/ساعة بين اللاعبين، والمرجع ألا يتجاوز العجز 2-3%. تجنب الإفراط في الشرب.',why:'العرق يختلف بين الأفراد وبحسب الجو والتأقلم.',missing:'درجة الحرارة والرطوبة، مدة التمرين، تكيف اللاعب.'},
+{t:'لاعب لا يتناول وجبة بعد التدريب',info:'لاعب يعود للبيت متأخرا ويؤجل الأكل لساعات.',task:'ما المشكلة وما البدائل؟',model:'تأجيل الوجبة يبطئ التعويض. الخيار: وجبة خفيفة جاهزة بعد التمرين مباشرة (موز وزبادي أو خبز وجبن) ثم وجبة كاملة.',why:'ISSN: بروتين عالي الجودة خلال ساعتين بعد التمرين يحفز تخليق البروتين؛ وتعويض الجليكوجين أسرع بالكربوهيدرات.',missing:'ميزانية اللاعب وتقبله للطعام، وكم جلسة في اليوم.'}
+];
+</script><script>(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(v){var x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:NaN}
+function r1(x){return Math.round(x*10)/10}
+function r0(x){return Math.round(x)}
+/* ---------- storage ---------- */
+var KEY='snpp_v1';
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+ S.done=S.done||{};S.quiz=S.quiz||{};S.profiles=S.profiles||[];S.custom=S.custom||[];S.theme=S.theme||'dark';S.active=S.active||null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+function applyTheme(){document.body.className=S.theme==='light'?'light':''}
+applyTheme();
+/* ---------- helpers ---------- */
+var SUPPS=[
+{id:'protein',ar:'مكملات البروتين',en:'Protein supplements',what:'مساحيق أو مشروبات تزيد البروتين اليومي.',ev:'تحليل Morton 2018 (49 دراسة، 1863 مشاركا): تحسّن طفيف في القوة والكتلة الخالية من الدهون مع التمرين المقاوم لدى الأصحاء البالغين، ونص الملخص: تقل فعالية المكمل مع تقدم العمر وتزيد مع خبرة التدريب.',lim:'لا تضيف مكسبا بعد نحو 1.6 جم/كجم/يوم إجمالا. معظم الدراسات على بالغين؛ UEFA تذكر أن 1.6-2.2 جم/كجم يمكن تحقيقها من الغذاء المختلط.',risk:'لم تُقرأ مصادر عن مخاطر محددة. جودة المنتج غير مضمونة.',cau:'مصدر الأمان: لم يُتحقق من مصدر. استشر مختصا.',avoid:'القاصرون: موقف SDA أن المكملات للأداء غير مناسبة وغير ضرورية.',dop:'لم يتحقق التطبيق من موقف المكافحة لهذا المكمل.',src:['PROT','UEFA','SDA']},
+{id:'creatine',ar:'الكرياتين',en:'Creatine',what:'مركب طبيعي في اللحم والسمك، يُباع مكملا (مونوهيدرات غالبا).',ev:'ISSN: يرفع مخزون الكرياتين في العضلة ويحسّن الأداء عالي الشدة المتقطع في دراسات كثيرة؛ NIH ODS: فائدة قليلة في رياضات التحمل.',lim:'تفاوت في الاستجابة بين الأفراد، وبعض الدراسات تشير لمكسب أقل لدى النساء؛ أغلب الدراسات على الرجال.',risk:'ODS: زيادة وزن بسبب احتباس الماء، وغثيان وإسهال وتشنج عضلي كحالات متفرقة. ISSN: لم تجد أن الكرياتين يزيد الجفاف أو التشنج في دراسات ذكرتها.',cau:'ODS: الدراسات على بالغين رياضيين مدربين.',avoid:'القاصرون (SDA)، ومن لديه مرض كلوي أو يتناول أدوية: يُسأل الطبيب (تحذير عام من التطبيق).',dop:'ISSN: لا تحظره أي منظمة رياضية، لكن بعضها يمنع تقديم بعض المكملات للرياضيين من الفرق.',src:['CRE','ODS','SDA']},
+{id:'caffeine',ar:'الكافيين',en:'Caffeine',what:'منبه موجود في القهوة والشاي والمشروبات والأقراص.',ev:'ISSN 2021: فائدة صغيرة إلى متوسطة في التحمل والسرعة والقفز والقوة عند 3-6 ملجم/كجم لدى البالغين، وأكثر ثباتا في التحمل. جرعات عالية جدا (9 ملجم/كجم) ترفع الآثار الجانبية.',lim:'التفاوت بين الأفراد كبير (وراثي وتعوّد).',risk:'تأثير على النوم والقلق عند بعض الأشخاص.',cau:'ISSN: التوقيت الأكثر شيوعا قبل التمرين بـ60 دقيقة.',avoid:'القاصرون (غير مناسب)، الحوامل، القلبيون: يُسأل الطبيب.',dop:'ISSN: كافيين مُراقَب من WADA وليس محظورا حاليا؛ حد البول 12 ميكروجرام/مل يعادل نحو 10 ملجم/كجم عن طريق الفم.',src:['CAF','SDA']},
+{id:'arginine',ar:'أرجينين',en:'Arginine',what:'حمض أميني يُسوّق لتحسين تدفق الدم.',ev:'ODS: تجارب محدودة بنتائج متضاربة؛ أثر ضئيل أو معدوم على توسع الأوعية.',lim:'لا دليل كاف.',risk:'ODS: أعراض معدية (إسهال، غثيان) مع الجرعات الأكبر.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']},
+{id:'betaine',ar:'بيتايين',en:'Betaine',what:'مركب يُسوّق لزيادة القوة.',ev:'ODS: تحسن محتمل متواضع في القوة والقدرة في دراسات صغيرة ونتائجها متضاربة.',lim:'تجارب قليلة على رجال.',risk:'ODS: لا آثار جانبية معروفة.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']},
+{id:'tribulus',ar:'تريبولوس',en:'Tribulus terrestris',what:'نبات يُسوّق لرفع التستوستيرون.',ev:'ODS: لا أثر على القوة أو كتلة الجسم الخالية من الدهون أو الهرمونات.',lim:'تجارب صغيرة وقصيرة.',risk:'ODS: الأمان غير مدروس جيدا.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']},
+{id:'antler',ar:'قرن الأيل المخملي',en:'Deer antler velvet',what:'منتج يُسوّق لعوامل نمو.',ev:'ODS: لا دليل على تحسين التحمل أو القوة.',lim:'تجارب قليلة.',risk:'ODS: الأمان غير مدروس جيدا.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']},
+{id:'bcaa',ar:'الأحماض الأمينية متفرعة السلسلة',en:'BCAAs',what:'ليوسين وأيزوليوسين وفالين.',ev:'ODS: دليل ضعيف على تحسين أداء التحمل الهوائي؛ قد تؤخر الإحساس بالتعب لدى البعض.',lim:'أبحاث محدودة.',risk:'لم تُقرأ تفاصيل.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']}
+];
+var PENDING_SUPP=['إلكتروليتات (لم تُقرأ مصادرها بعد)','فيتامينات ومعادن (لم تُقرأ مصادرها بعد)','بيتا-ألانين وغيرها (لم تُقرأ بعد)'];
+
+function srcList(keys){return '<div class="src"><b>المراجع:</b><ul>'+keys.map(function(k){var s=SRC[k];return '<li><a href="'+s.u+'" target="_blank" rel="noopener">'+esc(s.n)+'</a><br>'+esc(s.r)+'</li>'}).join('')+'</ul></div>'}
+function allFoods(){return FOODS.concat(S.custom.map(function(c){return {id:c.id,ar:c.ar,en:c.ar,usda:'',cat:c.cat,state:'ready',n:c.n,portion:null,custom:true}}))}
+function foodById(id){var a=allFoods();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function nv(f,k,g){var v=f.n[k];return v==null?null:v*g/100}
+function lessonList(){return Object.keys(LESSONS)}
+function pct(){var t=lessonList().length,d=lessonList().filter(function(k){return S.done[k]}).length;return {t:t,d:d,p:t?r0(d*100/t):0}}
+function disc(){return '<div class="card warn tag">تعليمي فقط. ليس بديلا عن الطبيب أو أخصائي التغذية الرياضية المرخص، ولا يقدم تشخيصا أو خطة علاجية. المحتوى لم يراجعه متخصص ("تحتاج مراجعة"). آخر مراجعة من الباني: '+REVIEWED+'.</div>'}
+function head(t,back){return '<div class="top"><h1>'+t+'</h1>'+(back?'<a class="btn alt sm" href="#'+back+'">رجوع</a>':'')+'</div>'}
+/* ---------- router ---------- */
+var routes={};
+function go(){var h=location.hash.replace(/^#/,'')||'/home';var p=h.split('?')[0].split('/').filter(Boolean);var name=p[0]||'home';var f=routes[name]||routes.home;try{$('#app').innerHTML=f(p.slice(1),h.indexOf('?')>0?decodeURIComponent(h.split('?')[1]):'')}catch(e){$('#app').innerHTML='<div class="card bad">حدث خطأ: '+esc(e.message)+'</div>'}
+ window.scrollTo(0,0);nav(name);if(window._after){var a=window._after;window._after=null;a()}}
+function nav(n){var items=[['home','🏠','الرئيسية'],['academy','🎓','الأكاديمية'],['tools','📊','الأدوات'],['foods','🍽','الأطعمة'],['more','☰','المزيد']];
+ var grp={home:'home',academy:'academy',module:'academy',lesson:'academy',tools:'tools',calc:'tools',meal:'tools',sweat:'tools',cases:'tools',case:'tools',foods:'foods',food:'foods'};var cur=grp[n]||'more';
+ $('#nav').innerHTML=items.map(function(i){return '<a href="#/'+i[0]+'" class="'+(i[0]===cur?'on':'')+'"><b>'+i[1]+'</b>'+i[2]+'</a>'}).join('')}
+window.addEventListener('hashchange',go);
+/* ---------- home ---------- */
+routes.home=function(){var p=pct();var last=S.last&&LESSONS[S.last]?S.last:null;var next=lessonList().filter(function(k){return !S.done[k]})[0];
+ return '<div class="top"><div><h1>SPORT NUTRITION &amp; PERFORMANCE PRO</h1><div class="tag en">Complete Sports Nutrition &amp; Recovery System</div></div><button class="btn alt sm" id="th">'+(S.theme==='light'?'ليلي':'نهاري')+'</button></div>'+
+ disc()+
+ '<input id="q" placeholder="ابحث في الدروس والأطعمة والمصطلحات..." onkeydown="if(event.key===\'Enter\')location.hash=\'#/search?\'+encodeURIComponent(this.value)">'+
+ '<div class="card"><b>تقدمك التعليمي</b><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="tag">'+p.d+' من '+p.t+' درسا مكتملا (من أصل 15 وحدة، منها '+MODULES.filter(function(m){return m.l.length}).length+' لها دروس حاليا)</div></div>'+
+ (next?'<div class="card click" onclick="location.hash=\'#/lesson/'+next+'\'"><div class="tag">'+(last?'أكمل':'ابدأ')+' الدرس التالي</div><b>'+esc(LESSONS[next].ar)+'</b></div>':'')+
+ '<div class="grid">'+
+ [['#/academy','🎓','الأكاديمية','15 وحدة'],['#/calc','📊','مختبر الاحتياجات','BMI وBMR وماكرو'],['#/meal','🥗','مصمم الوجبات','من قاعدة بيانات'],['#/foods','🍽','مكتبة الأطعمة',allFoods().length+' صنفا'],['#/sweat','💧','الترطيب','حاسبة العرق'],['#/supp','💊','المكملات','موسوعة محايدة'],['#/cases','⚽','حالات تطبيقية',CASES.length+' حالات'],['#/profile','👤','ملف اللاعب','يحفظ على جهازك']].map(function(c){return '<div class="card click" onclick="location.hash=\''+c[0]+'\'"><div style="font-size:26px">'+c[1]+'</div><b>'+c[2]+'</b><div class="tag">'+c[3]+'</div></div>'}).join('')+'</div>'+
+ '<div class="card click" onclick="location.hash=\'#/qa\'">💬 <b>مساعد التغذية (أسئلة وأجوبة محلية)</b><div class="tag">ليس ذكاء اصطناعيا، بل قاعدة أجوبة مكتوبة مسبقا</div></div>'+
+ '<div class="card click" onclick="location.hash=\'#/status\'">📋 <b>حالة التطبيق</b><div class="tag">ما اكتمل وما لم يكتمل</div></div>';
+};
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='th'){S.theme=S.theme==='light'?'dark':'light';save();applyTheme();go()}});
+/* ---------- academy ---------- */
+routes.academy=function(){var q='';return head('الأكاديمية','/home')+'<div class="tag">من الصفر إلى المتقدم. الوحدات بدون دروس مكتوبة بعلامة "قيد الإعداد".</div>'+MODULES.map(function(m,i){var has=m.l.length;var d=m.l.filter(function(k){return S.done[k]}).length;return '<div class="card click" onclick="location.hash=\'#/module/'+m.id+'\'"><div class="tag">الوحدة '+(i+1)+'</div><b>'+m.ar+'</b> <span class="tag en">'+m.en+'</span><div class="tag">'+(has?d+'/'+has+' درس':'قيد الإعداد: لم يُكتب بعد')+'</div></div>'}).join('')};
+routes.module=function(a){var m=MODULES.filter(function(x){return x.id===a[0]})[0];if(!m)return head('غير موجود','/academy');
+ return head(m.ar,'/academy')+(m.l.length?m.l.map(function(k){var L=LESSONS[k];return '<div class="card click" onclick="location.hash=\'#/lesson/'+k+'\'"><b>'+esc(L.ar)+'</b> <span class="tag">'+L.lvl+(S.done[k]?' ✓':'')+'</span></div>'}).join(''):'<div class="card warn">هذه الوحدة لم تُكتب بعد. لن أضع محتوى بلا مصادر مقروءة.</div>')};
+routes.lesson=function(a){var k=a[0],L=LESSONS[k];if(!L)return head('غير موجود','/academy');S.last=k;save();
+ var qz=L.quiz.map(function(q,qi){return '<div class="card"><b>'+(qi+1)+'. '+esc(q.q)+'</b>'+q.o.map(function(o,oi){return '<button class="opt" data-l="'+k+'" data-q="'+qi+'" data-o="'+oi+'">'+esc(o)+'</button>'}).join('')+'<div class="tag" id="ex'+qi+'"></div></div>'}).join('');
+ window._after=function(){var done={},sc=0;[].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){var qi=+b.dataset.q;if(done[qi])return;done[qi]=1;var q=L.quiz[qi],o=+b.dataset.o;if(o===q.a){sc++;b.classList.add('right')}else{b.classList.add('wrong')}$('#ex'+qi).textContent=(o===q.a?'صحيح. ':'خطأ. ')+q.e;if(Object.keys(done).length===L.quiz.length){S.quiz[k]={score:sc,total:L.quiz.length};save();$('#qr').textContent='نتيجتك: '+sc+' من '+L.quiz.length}}})};
+ return head(esc(L.ar),'/academy')+'<div class="tag en">'+esc(L.en)+' | '+L.lvl+'</div>'+disc()+
+ '<h2>شرح مبسط</h2><div class="card">'+esc(L.simple)+'</div><h2>تعريف علمي</h2><div class="card">'+esc(L.def)+'</div>'+
+ '<h2>المصطلحات</h2><div class="card"><table>'+L.terms.map(function(t){return '<tr><td class="en">'+esc(t[0])+'</td><td>'+esc(t[1])+'</td><td class="tag">'+esc(t[2])+' (نطق تقريبي)</td></tr>'}).join('')+'</table></div>'+
+ '<h2>مثال من كرة القدم</h2><div class="card">'+esc(L.fb)+'</div><h2>تطبيق عملي</h2><div class="card">'+esc(L.prac)+'</div>'+
+ '<h2>أخطاء شائعة</h2><div class="card"><ul>'+L.mist.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul></div>'+
+ '<h2>اختبار قصير</h2>'+qz+'<div id="qr" class="ok"></div>'+
+ '<h2>المراجع والمعلومات المأخوذة منها</h2><div class="card">'+L.refs.map(function(r){var s=SRC[r[0]];return '<div><b>'+esc(s.n)+'</b><div>'+esc(r[1])+'</div><div class="src"><a href="'+s.u+'" target="_blank" rel="noopener">'+esc(s.u)+'</a><br>'+esc(s.r)+'</div></div><hr>'}).join('')+'</div>'+
+ '<button class="btn" id="dn">'+(S.done[k]?'مكتمل ✓ (إلغاء)':'تحديد الدرس كمكتمل')+'</button>';
+};
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='dn'){var k=location.hash.split('/')[2];S.done[k]=!S.done[k];save();go()}});
+/* ---------- tools hub ---------- */
+routes.tools=function(){return head('الأدوات','/home')+[['#/calc','📊','مختبر الاحتياجات الغذائية','BMI، BMR، TDEE، ماكرو، مقارنة السيناريوهات'],['#/meal','🥗','مصمم الوجبات','حسابات من قاعدة الأطعمة'],['#/sweat','💧','حاسبة فقد السوائل','تقدير معدل التعرق'],['#/cases','⚽','حالات تطبيقية','حلل ثم قارن']].map(function(c){return '<div class="card click" onclick="location.hash=\''+c[0]+'\'">'+c[1]+' <b>'+c[2]+'</b><div class="tag">'+c[3]+'</div></div>'}).join('')};
+/* ---------- calculators ---------- */
+var PAL=[['1.2','قليل الحركة: عمل مكتبي وتمرين قليل أو لا تمرين'],['1.375','خفيف: تمرين 1-3 أيام أسبوعيا'],['1.55','متوسط: تمرين 3-5 أيام'],['1.725','عال: تمرين شاق 6-7 أيام'],['1.9','عال جدا: تمرين شاق يوميا مع عمل بدني']];
+var CALC={tab:'bmi',v:{sex:'m',age:'',h:'',w:'',pal:'1.55',scen:'train'}};
+routes.calc=function(){var c=CALC,v=c.v;
+ window._after=function(){[].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){c.tab=b.dataset.t;go()}});
+  [].forEach.call(document.querySelectorAll('[data-v]'),function(i){i.oninput=i.onchange=function(){v[i.dataset.v]=i.value}});
+  var b=$('#go');if(b)b.onclick=function(){$('#res').innerHTML=calcResult();};};
+ var tabs=[['bmi','BMI'],['bmr','BMR / TDEE'],['macro','الماكرو']].map(function(t){return '<span class="chip '+(c.tab===t[0]?'on':'')+'" data-t="'+t[0]+'">'+t[1]+'</span>'}).join('');
+ return head('مختبر الاحتياجات الغذائية','/tools')+'<div class="card warn tag">هذه أرقام تقديرية للتعلم، وليست احتياجا طبيا دقيقا. المعادلات التقديرية لا تصلح وحدها للأطفال أو للحالات الطبية. للبالغين 18 سنة فأكثر فقط.</div>'+tabs+
+ '<div class="card"><div class="row"><div><label>الجنس</label><select data-v="sex"><option value="m"'+(v.sex==='m'?' selected':'')+'>ذكر</option><option value="f"'+(v.sex==='f'?' selected':'')+'>أنثى</option></select></div><div><label>العمر (سنة)</label><input data-v="age" type="number" value="'+esc(v.age)+'"></div></div>'+
+ '<div class="row"><div><label>الطول (سم)</label><input data-v="h" type="number" value="'+esc(v.h)+'"></div><div><label>الوزن (كجم)</label><input data-v="w" type="number" value="'+esc(v.w)+'"></div></div>'+
+ (c.tab!=='bmi'?'<label>مستوى النشاط (عامل شائع الاستخدام، ليس مرجعا رسميا)</label><select data-v="pal">'+PAL.map(function(p){return '<option value="'+p[0]+'"'+(v.pal===p[0]?' selected':'')+'>'+p[0]+' - '+p[1]+'</option>'}).join('')+'</select>':'')+
+ (c.tab==='macro'?'<label>السيناريو</label><select data-v="scen"><option value="train"'+(v.scen==='train'?' selected':'')+'>يوم تدريب عادي</option><option value="md1"'+(v.scen==='md1'?' selected':'')+'>اليوم السابق للمباراة (MD-1)</option><option value="md"'+(v.scen==='md'?' selected':'')+'>يوم المباراة (MD)</option></select>':'')+
+ '<br><button class="btn" id="go">احسب</button></div><div id="res"></div>'};
+function adultCheck(v){var a=num(v.age),h=num(v.h),w=num(v.w);if(!(a>0&&h>0&&w>0))return 'أدخل العمر والطول والوزن بأرقام صحيحة.';if(a<18)return 'العمر أقل من 18 سنة: لا يعرض التطبيق حسابا لأن معادلات البالغين وحدودها لا تنطبق تلقائيا على الأطفال والناشئين (يختلف النمو والنضج). استشر أخصائي تغذية أو طبيبا.';if(a>100||h<100||h>230||w<30||w>300)return 'القيم خارج النطاق المعقول. راجع الأرقام.';return null}
+function calcResult(){var v=CALC.v,err=adultCheck(v);if(err)return '<div class="card bad">'+err+'</div>';var a=num(v.age),h=num(v.h),w=num(v.w);var out='';
+ var bmi=w/Math.pow(h/100,2);
+ if(CALC.tab==='bmi'){var cat=bmi<18.5?'أقل من الطبيعي':bmi<25?'ضمن المدى الطبيعي':bmi<30?'زيادة وزن':'سمنة';
+  return '<div class="card"><h3>BMI = '+r1(bmi)+' كجم/م²</h3><div>التصنيف وفق حدود WHO للبالغين: '+cat+'</div><div class="src">الخطوات: الوزن ÷ (الطول بالمتر)² = '+w+' ÷ ('+(h/100)+')² = '+r1(bmi)+'. الحدود (WHO 1995): أقل من 18.5 / 18.5-24.9 / 25 فأكثر / 30 فأكثر.</div></div><div class="card warn">حدود BMI: لا يفرق بين العضلات والدهون، فقد يصنف رياضي عضلي كزيادة وزن. لا يُستخدم وحده لتقييم صحة أو أداء لاعب، ولا يُستخدم للناشئين.</div>'+srcList(['WHOBMI'])}
+ var bmr=10*w+6.25*h-5*a+(v.sex==='m'?5:-161);var pal=num(v.pal);var tdee=bmr*pal;
+ if(CALC.tab==='bmr'){return '<div class="card"><h3>BMR ≈ '+r0(bmr)+' سعر/يوم</h3><div class="src">المعادلة (Mifflin-St Jeor): '+(v.sex==='m'?'10×الوزن + 6.25×الطول − 5×العمر + 5':'10×الوزن + 6.25×الطول − 5×العمر − 161')+'<br>= 10×'+w+' + 6.25×'+h+' − 5×'+a+' '+(v.sex==='m'?'+ 5':'− 161')+' = '+r0(bmr)+'</div></div>'+
+  '<div class="card"><h3>TDEE ≈ '+r0(tdee)+' سعر/يوم</h3><div class="src">TDEE = BMR × عامل النشاط = '+r0(bmr)+' × '+pal+' = '+r0(tdee)+'</div><div>مجال عدم اليقين المعقول: قد يختلف الرقم الحقيقي بمئات السعرات، فاعتبره نقطة بداية (مثلا '+r0(tdee-300)+' إلى '+r0(tdee+300)+' كتقريب توضيحي، وليس مجالا إحصائيا موثقا).</div></div>'+
+  '<div class="card warn tag">المعادلة اشتُقت من أشخاص أعمارهم 19-78 سنة، وعامل النشاط عرف شائع. ليست مناسبة للأطفال أو الحمل أو الحالات الطبية.</div>'+srcList(['MIF','PAL'])}
+ var sc={train:{c:[3,6],l:'يوم تدريب عادي (UEFA: 3-6 جم/كجم قد تكفي)'},md1:{c:[6,8],l:'MD-1 (UEFA: لا تقل عن 6-8 جم/كجم)'},md:{c:[6,8],l:'يوم المباراة (UEFA: ضمن 6-8 جم/كجم يوميا)'}}[v.scen];
+ var cl=sc.c[0]*w,ch=sc.c[1]*w,pl=1.6*w,ph=2.2*w;
+ var kc=function(g){return g*4};
+ var mid=kc((cl+ch)/2)+kc((pl+ph)/2);var fatKcal=tdee-mid;var fatG=fatKcal/9;var fp=fatKcal/tdee*100;
+ var fatNote=fatKcal<=0?'مجموع الكربوهيدرات والبروتين (عند منتصف المدى) يتجاوز TDEE المقدر، فلا يتبقى للدهون شيء: راجع الافتراضات.':'الباقي للدهون ≈ '+r0(fatG)+' جم ('+r0(fp)+'% من TDEE). نطاق WHO العام للبالغين: 15% إلى 30% '+(fp<15?'(أقل من 15%: خارج النطاق)':fp>30?'(أعلى من 30%)':'(داخل النطاق)');
+ return '<div class="card"><h3>'+sc.l+'</h3><table><tr><th></th><th>من</th><th>إلى</th></tr><tr><td>كربوهيدرات (جم)</td><td>'+r0(cl)+'</td><td>'+r0(ch)+'</td></tr><tr><td>بروتين (جم) 1.6-2.2 جم/كجم</td><td>'+r0(pl)+'</td><td>'+r0(ph)+'</td></tr></table><div class="src">الخطوات: الجرام = جم/كجم × الوزن ('+w+' كجم). السعرات = 4 لكل جم كربوهيدرات أو بروتين.</div></div>'+
+ '<div class="card">TDEE التقديري: '+r0(tdee)+' سعر. سعرات الكربوهيدرات والبروتين عند منتصف المدى: '+r0(mid)+'.<br>'+fatNote+'</div>'+
+ barMacro(kc((cl+ch)/2),kc((pl+ph)/2),Math.max(fatKcal,0))+
+ '<div class="card"><h3>مقارنة السيناريوهات</h3><table><tr><th></th><th>كربوهيدرات (جم)</th></tr><tr><td>تدريب عادي</td><td>'+r0(3*w)+' - '+r0(6*w)+'</td></tr><tr><td>MD-1 / MD</td><td>'+r0(6*w)+' - '+r0(8*w)+'</td></tr><tr><td>يوم راحة</td><td>لا رقم موثقا لدى التطبيق بعد (لم يُقرأ مصدر)</td></tr></table></div>'+
+ '<div class="card warn tag">أرقام UEFA موجهة لمحترفي كرة القدم البالغين. ليست احتياجا طبيا دقيقا ولا تصلح للناشئين أو الحالات الطبية. جميع المدى التقديري يحتاج مراجعة أخصائي.</div>'+srcList(['UEFA','WHO','MIF','PAL'])}
+function barMacro(c,p,f){var t=c+p+f||1;var w=function(x){return Math.round(x/t*100)};return '<div class="card"><div class="tag">توزيع سعرات الماكرو (تقديري)</div><div style="display:flex;height:22px;border-radius:8px;overflow:hidden"><div style="width:'+w(c)+'%;background:#f5b942" title="كربوهيدرات"></div><div style="width:'+w(p)+'%;background:#3ddc97"></div><div style="width:'+w(f)+'%;background:#6aa8ff"></div></div><div class="tag">كربوهيدرات '+w(c)+'% | بروتين '+w(p)+'% | دهون '+w(f)+'%</div></div>'}
+/* ---------- sweat ---------- */
+routes.sweat=function(){window._after=function(){$('#sg').onclick=function(){var pre=num($('#s1').value),post=num($('#s2').value),fl=num($('#s3').value)||0,ur=num($('#s4').value)||0,mn=num($('#s5').value);
+ if(!(pre>0&&post>0&&mn>0)){$('#sr').innerHTML='<div class="card bad">أدخل وزن قبل وبعد ومدة التمرين.</div>';return}
+ var loss=pre-post;var sweat=loss+fl-ur;var rate=sweat/(mn/60);var pc=loss/pre*100;
+ var st=pc>3?'العجز أكبر من 3%: أعلى من مرجع UEFA':pc>2?'بين 2% و3%: فوق حد ACSM (2%) وضمن مرجع UEFA (2-3%)':pc<-0.5?'زيادة وزن: ربما شربت أكثر من اللازم':'أقل من 2%';
+ $('#sr').innerHTML='<div class="card"><b>فقد وزن الجسم: '+r1(loss)+' كجم ('+r1(pc)+'%)</b><div>'+st+'</div></div><div class="card"><b>العرق التقديري: '+r1(sweat)+' لتر</b>، أي نحو '+r1(rate)+' لتر/ساعة.<div class="src">الخطوات: العرق = (وزن قبل − وزن بعد) + السوائل المشروبة − البول = ('+pre+' − '+post+') + '+fl+' − '+ur+' = '+r1(sweat)+' لتر؛ المعدل = '+r1(sweat)+' ÷ ('+mn+'/60).</div></div>'+
+ '<div class="card warn tag">حدود الحاسبة: تتجاهل فقد الماء بالتنفس وبقاء السوائل في المعدة وتغير الوزن من الطعام. المرجع: UEFA ذكرت معدلات 0.5-2.5 لتر/ساعة بين لاعبين رجال. تقدير تعليمي وليس بديلا عن التقييم المختص.</div>'+srcList(['ACSMF','UEFA'])}};
+ return head('حاسبة فقد السوائل','/tools')+'<div class="card"><label>الوزن قبل التمرين (كجم)</label><input id="s1" type="number" step="0.1"><label>الوزن بعد التمرين (كجم)</label><input id="s2" type="number" step="0.1"><label>السوائل المشروبة (لتر)</label><input id="s3" type="number" step="0.1"><label>البول أثناء التمرين (لتر)</label><input id="s4" type="number" step="0.1"><label>مدة التمرين (دقيقة)</label><input id="s5" type="number"><br><button class="btn" id="sg">احسب</button></div><div id="sr"></div><div class="card"><a href="#/lesson/L6">درس الترطيب</a></div>'};
+/* ---------- foods ---------- */
+var FF={cat:'',q:'',sort:'ar'};
+routes.foods=function(){window._after=function(){$('#fq').oninput=function(){FF.q=this.value;$('#fl').innerHTML=foodRows()};[].forEach.call(document.querySelectorAll('[data-c]'),function(b){b.onclick=function(){FF.cat=b.dataset.c;go()}});$('#fs').onchange=function(){FF.sort=this.value;$('#fl').innerHTML=foodRows()}};
+ var chips='<span class="chip '+(FF.cat===''?'on':'')+'" data-c="">الكل</span>'+Object.keys(FOOD_CATS).map(function(k){return '<span class="chip '+(FF.cat===k?'on':'')+'" data-c="'+k+'">'+FOOD_CATS[k]+'</span>'}).join('');
+ return head('مكتبة الأطعمة','/home')+'<div class="card warn tag">القيم لكل 100 جم من USDA FoodData Central (SR Legacy 2018)، منسوخة كما هي. الفئة "الأطعمة الشائعة في مصر" ممثلة هنا بما وُجد في قاعدة USDA فقط (فول، عدس، حمص، طحينة، برغل، تمر، فلافل بوصفة USDA). قيم غائبة تظهر "-" ولا يخترعها التطبيق. الأرز والمكرونة وغيرها تُذكر بحالتها (نيء/مطبوخ).</div>'+chips+'<input id="fq" placeholder="بحث..." value="'+esc(FF.q)+'"><label>الترتيب</label><select id="fs"><option value="ar"'+(FF.sort==='ar'?' selected':'')+'>الاسم</option><option value="p"'+(FF.sort==='p'?' selected':'')+'>الأعلى بروتينا</option><option value="c"'+(FF.sort==='c'?' selected':'')+'>الأعلى كربوهيدرات</option><option value="k"'+(FF.sort==='k'?' selected':'')+'>الأعلى سعرات</option></select><div id="fl">'+foodRows()+'</div>'};
+function foodRows(){var a=allFoods().filter(function(f){return (!FF.cat||f.cat===FF.cat)&&(!FF.q||(f.ar+' '+f.en).toLowerCase().indexOf(FF.q.toLowerCase())>=0)});
+ var key={p:'p',c:'c',k:'kcal'}[FF.sort];if(key)a.sort(function(x,y){return (y.n[key]||0)-(x.n[key]||0)});else a.sort(function(x,y){return x.ar.localeCompare(y.ar,'ar')});
+ return a.map(function(f){var n=f.n;return '<div class="card click" onclick="location.hash=\'#/food/'+f.id+'\'"><b>'+esc(f.ar)+'</b> <span class="tag">('+(FOOD_STATE[f.state]||'')+')'+(f.custom?' - من إدخالك بلا مصدر':'')+'</span><div class="tag en">'+esc(f.en)+'</div><div class="tag">لكل 100 جم: '+fmt(n.kcal,0)+' سعر | بروتين '+fmt(n.p,1)+' | كربوهيدرات '+fmt(n.c,1)+' | دهون '+fmt(n.f,1)+'</div></div>'}).join('')||'<div class="card">لا نتائج.</div>'}
+function fmt(v,d){return v==null?'-':(d?r1(v):r0(v))}
+routes.food=function(a){var f=foodById(a[0]);if(!f)return head('غير موجود','/foods');var n=f.n;
+ var rows=[['السعرات','kcal','سعر'],['البروتين','p','جم'],['الكربوهيدرات','c','جم'],['الدهون','f','جم'],['الألياف','fib','جم'],['الصوديوم','na','ملجم'],['البوتاسيوم','k','ملجم'],['الكالسيوم','ca','ملجم'],['الحديد','fe','ملجم'],['المغنيسيوم','mg','ملجم'],['الزنك','zn','ملجم'],['فيتامين C','vc','ملجم']];
+ var bars=[['بروتين',n.p,'#3ddc97'],['كربوهيدرات',n.c,'#f5b942'],['دهون',n.f,'#6aa8ff']].map(function(b){return '<div class="tag">'+b[0]+' '+fmt(b[1],1)+' جم</div><div class="bar"><i style="width:'+Math.min(100,b[1]||0)+'%;background:'+b[2]+'"></i></div>'}).join('');
+ return head(esc(f.ar),'/foods')+'<div class="tag en">'+esc(f.en)+'</div><div class="card"><b>الحالة:</b> '+(FOOD_STATE[f.state]||'')+(f.portion?'<br><b>حصة مرجعية (USDA):</b> '+esc(f.portion.d)+' = '+f.portion.g+' جم':'<br>لا توجد حصة مرجعية في USDA لهذا الصنف.')+'</div>'+
+ '<div class="card"><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+fmt(n[r[1]],r[1]==='kcal'?0:1)+' '+(n[r[1]]==null?'':r[2])+'</td></tr>'}).join('')+'</table><div class="tag">لكل 100 جم</div></div><div class="card">'+bars+'</div>'+
+ '<div class="card src">'+(f.custom?'صنف أضفته بنفسك بلا مصدر موثق.<br><button class="btn alt sm" id="dc" data-id="'+f.id+'">حذف</button>':'المصدر: '+esc(SRC.USDA.n)+'<br>الاسم في USDA: '+esc(f.usda)+'<br>FDC ID: '+f.id+'<br><a href="'+SRC.USDA.u+'" target="_blank" rel="noopener">'+SRC.USDA.u+'</a>')+'</div>'};
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='dc'){var id=e.target.dataset.id;S.custom=S.custom.filter(function(c){return c.id!==id});save();location.hash='#/foods'}});
+/* ---------- meal designer ---------- */
+var MEAL={type:'general',timing:'general',goal:'general',bw:'',items:[]};
+routes.meal=function(){window._after=function(){
+ [].forEach.call(document.querySelectorAll('[data-m]'),function(i){i.onchange=function(){MEAL[i.dataset.m]=i.value;go()}});
+ $('#ma').onclick=function(){var id=$('#mf').value,g=num($('#mg').value);if(!id||!(g>0)){alert('اختر صنفا ووزنا بالجرام');return}MEAL.items.push({id:id,g:g});go()};
+ [].forEach.call(document.querySelectorAll('[data-rm]'),function(b){b.onclick=function(){MEAL.items.splice(+b.dataset.rm,1);go()}});
+ [].forEach.call(document.querySelectorAll('[data-alt]'),function(b){b.onclick=function(){MEAL.items[+b.dataset.alt].id=b.dataset.to;go()}});
+ $('#cf').onclick=function(){var n=$('#cn').value.trim();var v=function(i){var x=num($(i).value);return isFinite(x)?x:null};if(!n||v('#ck')==null||v('#cp')==null||v('#cc')==null||v('#cfa')==null){alert('أدخل الاسم والسعرات والبروتين والكربوهيدرات والدهون لكل 100 جم');return}
+  S.custom.push({id:'c'+Date.now(),ar:n,cat:'veg',n:{kcal:v('#ck'),p:v('#cp'),c:v('#cc'),f:v('#cfa'),fib:null,na:null,k:null,ca:null,fe:null,mg:null,vc:null,zn:null}});save();go()}};
+ var opts=allFoods().sort(function(x,y){return x.ar.localeCompare(y.ar,'ar')}).map(function(f){return '<option value="'+f.id+'">'+esc(f.ar)+' ('+(FOOD_STATE[f.state]||'')+')</option>'}).join('');
+ var sel=function(k,list){return '<select data-m="'+k+'">'+list.map(function(o){return '<option value="'+o[0]+'"'+(MEAL[k]===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'};
+ var tot={kcal:0,p:0,c:0,f:0,fib:0},miss=false;
+ var items=MEAL.items.map(function(it,i){var f=foodById(it.id);if(!f)return '';['kcal','p','c','f','fib'].forEach(function(k){var x=nv(f,k,it.g);if(x==null)miss=true;else tot[k]+=x});
+  var alts=allFoods().filter(function(o){return o.cat===f.cat&&o.id!==f.id&&o.n.kcal!=null}).sort(function(x,y){return Math.abs(x.n.kcal-f.n.kcal)-Math.abs(y.n.kcal-f.n.kcal)}).slice(0,3);
+  return '<div class="card"><b>'+esc(f.ar)+'</b> '+it.g+' جم <button class="btn alt sm" data-rm="'+i+'">حذف</button><div class="tag">سعرات '+fmt(nv(f,'kcal',it.g),0)+' | بروتين '+fmt(nv(f,'p',it.g),1)+' | كربوهيدرات '+fmt(nv(f,'c',it.g),1)+' | دهون '+fmt(nv(f,'f',it.g),1)+'</div><div class="tag">بدائل مقاربة في السعرات لكل 100 جم: '+alts.map(function(a){return '<span class="chip" data-alt="'+i+'" data-to="'+a.id+'">'+esc(a.ar)+'</span>'}).join('')+'</div></div>'}).join('');
+ var bw=num(MEAL.bw);var why='';
+ if(MEAL.items.length){
+  if(MEAL.timing==='pre'&&bw>0){var lo=bw*1,hi=bw*3;why+='<li>قبل المباراة بـ3-4 ساعات: مرجع UEFA 1-3 جم/كجم كربوهيدرات، أي '+r0(lo)+'-'+r0(hi)+' جم لوزنك. وجبتك: '+r0(tot.c)+' جم '+(tot.c<lo?'(أقل من المدى)':tot.c>hi?'(أعلى من المدى)':'(داخل المدى)')+'.</li>'}
+  if(MEAL.timing==='pre'&&!(bw>0))why+='<li>أدخل وزنك لأقارن الكربوهيدرات بمدى UEFA (1-3 جم/كجم قبل المباراة بـ3-4 ساعات).</li>';
+  if(MEAL.timing==='post'&&bw>0){var pl=bw*.25,ph=bw*.4;why+='<li>بعد التمرين: ISSN يشير لجرعة بروتين 0.25-0.40 جم/كجم ('+r0(pl)+'-'+r0(ph)+' جم لوزنك). وجبتك: '+r0(tot.p)+' جم '+(tot.p<pl?'(أقل)':tot.p>ph?'(أعلى)':'(داخل)')+'. والكربوهيدرات المستهدفة بعد المباراة نحو 1 جم/كجم/ساعة لـ4 ساعات (UEFA)، وهي لمجموع الساعات وليست لوجبة واحدة.</li>'}
+  if(MEAL.timing==='post'&&!(bw>0))why+='<li>أدخل وزنك لأقارن بمدى البروتين (0.25-0.40 جم/كجم) بعد التمرين.</li>';
+  if(MEAL.timing==='general'||MEAL.timing==='train')why+='<li>لا يوجد لدى التطبيق رقم موثق لهذا التوقيت من المصادر التي قُرئت؛ الحساب أعلاه وصفي.</li>';
+  var ms=tot.c*4+tot.p*4+tot.f*9;var es=ms>0?'كربوهيدرات '+r0(tot.c*4/ms*100)+'% | بروتين '+r0(tot.p*4/ms*100)+'% | دهون '+r0(tot.f*9/ms*100)+'% من سعرات الماكرو (حساب 4/4/9، قد لا يطابق سعرات USDA بالضبط).':'';
+  why+='<li>'+es+'</li>'}
+ return head('مصمم الوجبات','/tools')+'<div class="card warn tag">أداة تعليمية. ليست نظاما علاجيا ولا خطة غذائية لحالة طبية. الحساب من قاعدة الأطعمة فعليا. القيم الغائبة لا تُحسب.</div>'+
+ '<div class="card"><label>نوع الوجبة</label>'+sel('type',[['general','وجبة عامة'],['breakfast','فطور'],['lunch','غداء'],['dinner','عشاء'],['snack','وجبة خفيفة']])+'<label>التوقيت بالنسبة للتدريب</label>'+sel('timing',[['general','غير محدد'],['pre','قبل المباراة بـ3-4 ساعات'],['post','بعد التدريب أو المباراة'],['train','قبل تدريب عادي']])+'<label>الهدف التعليمي</label>'+sel('goal',[['general','وجبة متوازنة'],['energy','طاقة قبل مجهود'],['recovery','استشفاء']])+'<label>وزنك (كجم) لمقارنة المدى (اختياري)</label><input data-m="bw" type="number" value="'+esc(MEAL.bw)+'"></div>'+
+ '<div class="card"><label>أضف صنفا</label><select id="mf">'+opts+'</select><label>الكمية (جم)</label><input id="mg" type="number" value="100"><br><button class="btn" id="ma">إضافة</button></div>'+items+
+ (MEAL.items.length?'<div class="card"><h3>المجموع</h3><div>السعرات '+r0(tot.kcal)+' | بروتين '+r1(tot.p)+' جم | كربوهيدرات '+r1(tot.c)+' جم | دهون '+r1(tot.f)+' جم | ألياف '+r1(tot.fib)+' جم</div>'+(miss?'<div class="tag">بعض القيم غير متاحة في USDA ولم تُحسب.</div>':'')+barMacro(tot.c*4,tot.p*4,tot.f*9)+'<h3>لماذا تصلح للموقف؟</h3><ul>'+why+'</ul></div>':'')+
+ '<div class="card"><h3>إضافة صنف خاص بك (بلا مصدر)</h3><div class="tag">لكل 100 جم. يظهر بعلامة "من إدخالك". يحفظ على جهازك.</div><input id="cn" placeholder="الاسم"><div class="row"><input id="ck" type="number" placeholder="سعرات"><input id="cp" type="number" placeholder="بروتين"></div><div class="row"><input id="cc" type="number" placeholder="كربوهيدرات"><input id="cfa" type="number" placeholder="دهون"></div><br><button class="btn alt" id="cf">إضافة الصنف</button></div>'+srcList(['USDA','UEFA','TIM'])};
+/* ---------- supplements ---------- */
+routes.supp=function(a){if(a[0]){var s=SUPPS.filter(function(x){return x.id===a[0]})[0];if(!s)return head('غير موجود','/supp');
+ return head(s.ar,'/supp')+'<div class="tag en">'+s.en+'</div><div class="card warn tag">تعليمي محايد. لا يشجع التطبيق على شراء أو استخدام أي مكمل، ولا يقدم جرعات شخصية أو توصيات للقاصرين. المنتجات قد تكون مغشوشة أو ملوثة؛ استشر الطبيب أو أخصائي التغذية الرياضية.</div>'+
+ [['ما هو؟',s.what],['الأدلة على الفعالية',s.ev],['حدود الأدلة',s.lim],['المخاطر والآثار الجانبية',s.risk],['تداخلات وتحذيرات',s.cau||'لم تُقرأ تفاصيل في المصادر.'],['من يتجنبه',s.avoid],['مكافحة المنشطات',s.dop]].map(function(r){return '<h3>'+r[0]+'</h3><div class="card">'+esc(r[1])+'</div>'}).join('')+srcList(s.src)}
+ return head('موسوعة المكملات','/home')+'<div class="card warn tag">تعليمية محايدة. المنتجات قد تحتوي مكونات غير معلنة أو ملوثة، واستشارة الطبيب أو أخصائي التغذية الرياضية ضرورية. لا توصيات شراء.</div>'+SUPPS.map(function(s){return '<div class="card click" onclick="location.hash=\'#/supp/'+s.id+'\'"><b>'+s.ar+'</b> <span class="tag en">'+s.en+'</span></div>'}).join('')+'<h3>غير مكتملة</h3><div class="card">'+PENDING_SUPP.join('<br>')+'</div>'};
+/* ---------- cases ---------- */
+routes.cases=function(){return head('حالات تطبيقية','/tools')+CASES.map(function(c,i){return '<div class="card click" onclick="location.hash=\'#/case/'+i+'\'"><b>'+(i+1)+'. '+esc(c.t)+'</b></div>'}).join('')};
+routes.case=function(a){var c=CASES[+a[0]];if(!c)return head('غير موجود','/cases');window._after=function(){$('#cs').onclick=function(){$('#cm').style.display='block';this.style.display='none'}};
+ return head(esc(c.t),'/cases')+'<div class="card"><b>المعلومات المتاحة</b><br>'+esc(c.info)+'</div><div class="card"><b>المطلوب منك</b><br>'+esc(c.task)+'<textarea rows="4" placeholder="اكتب تحليلك هنا قبل أن ترى الإجابة النموذجية..."></textarea></div><button class="btn" id="cs">اعرض الإجابة النموذجية</button><div id="cm" style="display:none"><div class="card"><b>الإجابة النموذجية (تعليمية)</b><br>'+esc(c.model)+'</div><div class="card"><b>سبب الاختيارات</b><br>'+esc(c.why)+'</div><div class="card warn"><b>معلومات ناقصة تمنع استنتاجا دقيقا</b><br>'+esc(c.missing)+'</div>'+srcList(['UEFA','TIM','ACSMF','SDA'])+'</div>'};
+/* ---------- QA ---------- */
+routes.qa=function(a,q){window._after=function(){$('#qi').onkeydown=function(e){if(e.key==='Enter')location.hash='#/qa?'+encodeURIComponent(this.value)}};
+ var res='';if(q){var t=q.toLowerCase();var sc=QA.map(function(x){var s=0;x.k.forEach(function(k){if(t.indexOf(k)>=0)s++});return [s,x]}).filter(function(p){return p[0]>0}).sort(function(a,b){return b[0]-a[0]});
+  res=sc.length?sc.slice(0,2).map(function(p){var x=p[1];return '<div class="card"><b>'+esc(x.q)+'</b><div>'+esc(x.a)+'</div><div class="tag">مستوى الثقة: '+esc(x.c)+' | <a href="#/lesson/'+x.l+'">الدرس المرتبط</a></div></div>'}).join(''):'<div class="card warn">لا يوجد جواب جاهز لسؤالك في قاعدة الأسئلة المحلية. هذا ليس ذكاء اصطناعيا ولن يخمّن. جرّب البحث في الدروس أو اسأل مختصا.</div>'}
+ return head('مساعد التغذية','/home')+'<div class="card warn tag">هذا ليس ذكاء اصطناعيا. هو قاعدة أسئلة وأجوبة مكتوبة مسبقا ('+QA.length+' سؤالا) تعمل دون اتصال، وكل جواب مرتبط بمصدر.</div><input id="qi" placeholder="اكتب سؤالك واضغط Enter" value="'+esc(q||'')+'">'+res+'<h3>أسئلة جاهزة</h3>'+QA.map(function(x){return '<div class="card click" onclick="location.hash=\'#/qa?\'+encodeURIComponent(\''+x.k[0]+' '+x.k[1]+'\')">'+esc(x.q)+'</div>'}).join('')};
+/* ---------- profile ---------- */
+routes.profile=function(){var P=S.profiles.filter(function(p){return p.id===S.active})[0];
+ window._after=function(){
+  var add=$('#pa');if(add)add.onclick=function(){var n=$('#pn').value.trim(),a=num($('#pg').value);if(!n){alert('أدخل اسما أو رمزا');return}var p={id:'p'+Date.now(),name:n,age:isFinite(a)?a:null,sport:$('#ps').value,level:$('#pl').value,logs:[]};S.profiles.push(p);S.active=p.id;save();go()};
+  [].forEach.call(document.querySelectorAll('[data-sel]'),function(b){b.onclick=function(){S.active=b.dataset.sel;save();go()}});
+  var lg=$('#la');if(lg)lg.onclick=function(){var t=$('#lt').value,v=$('#lv').value.trim();if(!v){alert('أدخل قيمة أو ملاحظة');return}P.logs.unshift({d:(function(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)})(),t:t,v:v});save();go()};
+  [].forEach.call(document.querySelectorAll('[data-dl]'),function(b){b.onclick=function(){P.logs.splice(+b.dataset.dl,1);save();go()}});
+  var dp=$('#dp');if(dp)dp.onclick=function(){if(confirm('حذف الملف وكل سجلاته نهائيا؟')){S.profiles=S.profiles.filter(function(p){return p.id!==P.id});S.active=null;save();go()}};
+  var ex=$('#ex');if(ex)ex.onclick=function(){$('#exo').value=JSON.stringify(P,null,1);$('#exo').style.display='block';$('#exo').select()};
+  var rs=$('#rs');if(rs)rs.onclick=function(){if(confirm('مسح كل بيانات التطبيق من هذا الجهاز؟')){localStorage.removeItem(KEY);load();location.hash='#/home';go()}}};
+ var T={meal:'وجبة',hyd:'ترطيب (مل أو لتر)',train:'تدريب (مدة/نوع)',rec:'استشفاء (ملاحظة)'};
+ var list=S.profiles.map(function(p){return '<span class="chip '+(p.id===S.active?'on':'')+'" data-sel="'+p.id+'">'+esc(p.name)+'</span>'}).join('');
+ return head('ملف اللاعب','/home')+'<div class="card warn tag">البيانات تُحفظ على جهازك فقط، وتحذف وتصدّر من هنا. لا نجمع معلومات حساسة. لا نقيّم صحة أو أداء ناشئ بالوزن أو BMI وحده. تعليمي وليس سجلا طبيا.</div>'+list+
+ '<div class="card"><h3>إنشاء ملف</h3><input id="pn" placeholder="الاسم أو رمز اللاعب"><div class="row"><input id="pg" type="number" placeholder="العمر"><select id="ps"><option>كرة القدم</option><option>رياضة أخرى</option></select></div><label>مستوى النشاط</label><select id="pl"><option>ترفيهي</option><option>منتظم</option><option>تنافسي</option></select><br><button class="btn" id="pa">إنشاء</button></div>'+
+ (P?'<div class="card"><b>'+esc(P.name)+'</b> '+(P.age?'('+P.age+' سنة)':'')+' | '+esc(P.sport)+' | '+esc(P.level)+'</div><div class="card"><h3>سجل جديد</h3><select id="lt">'+Object.keys(T).map(function(k){return '<option value="'+k+'">'+T[k]+'</option>'}).join('')+'</select><input id="lv" placeholder="التفاصيل"><br><button class="btn" id="la">حفظ</button></div>'+
+ '<div class="card"><h3>السجل ('+P.logs.length+')</h3>'+(P.logs.map(function(l,i){return '<div>'+l.d+' | '+T[l.t]+': '+esc(l.v)+' <button class="btn alt sm" data-dl="'+i+'">حذف</button></div>'}).join('')||'لا سجلات.')+'</div><button class="btn alt" id="ex">تصدير البيانات (نص JSON)</button> <button class="btn alt" id="dp">حذف هذا الملف</button><textarea id="exo" rows="8" style="display:none;direction:ltr"></textarea>':'')+
+ '<div class="card"><button class="btn alt" id="rs">مسح كل بيانات التطبيق</button></div>'};
+/* ---------- search ---------- */
+routes.search=function(a,q){q=(q||'').trim();var t=q.toLowerCase();var out=[];
+ if(t){lessonList().forEach(function(k){var L=LESSONS[k];if((L.ar+' '+L.en+' '+L.simple).toLowerCase().indexOf(t)>=0)out.push(['درس',L.ar,'#/lesson/'+k])});
+  allFoods().forEach(function(f){if((f.ar+' '+f.en).toLowerCase().indexOf(t)>=0)out.push(['طعام',f.ar,'#/food/'+f.id])});
+  GLOSS.forEach(function(g){if((g[0]+' '+g[1]).toLowerCase().indexOf(t)>=0)out.push(['مصطلح',g[0]+' - '+g[1],'#/gloss?'+encodeURIComponent(g[0])])});
+  SUPPS.forEach(function(s){if((s.ar+' '+s.en).toLowerCase().indexOf(t)>=0)out.push(['مكمل',s.ar,'#/supp/'+s.id])})}
+ return head('بحث: '+esc(q),'/home')+(out.map(function(r){return '<div class="card click" onclick="location.hash=\''+r[2]+'\'"><span class="tag">'+r[0]+'</span> '+esc(r[1])+'</div>'}).join('')||'<div class="card">لا نتائج.</div>')};
+routes.gloss=function(a,q){var t=(q||'').toLowerCase();return head('المصطلحات','/more')+'<input id="gq" placeholder="بحث" value="'+esc(q||'')+'" onkeydown="if(event.key===\'Enter\')location.hash=\'#/gloss?\'+encodeURIComponent(this.value)">'+GLOSS.filter(function(g){return !t||(g[0]+g[1]+g[3]).toLowerCase().indexOf(t)>=0}).map(function(g){return '<div class="card"><b class="en">'+esc(g[0])+'</b> - '+esc(g[1])+'<div class="tag">النطق (تقريبي): '+esc(g[2])+'</div><div>'+esc(g[3])+'</div></div>'}).join('')};
+routes.sources=function(){return head('المصادر والمراجع','/more')+'<div class="card warn tag">آخر مراجعة من الباني: '+REVIEWED+'. المراجع الموضحة هي ما فتحه الباني فعلا، وكل مصدر مكتوب بجانبه مقدار ما قُرئ منه. لم يُنسب أي رقم لمصدر لم يُفتح. IOC وFIFA غير مستخدمين بعد لأن صفحاتهم لم تُقرأ.</div>'+srcList(Object.keys(SRC))};
+routes.status=function(){var done=['الهيكل والتصميم RTL مع وضع ليلي ونهاري','أكاديمية: 15 وحدة، منها '+Object.keys(LESSONS).length+' درسا مكتوبا وموثقا بمراجع مقروءة','مكتبة أطعمة: '+FOODS.length+' صنفا من USDA بقيمها كما هي، مع بحث وفلتر وترتيب','حاسبات: BMI، BMR، TDEE، ماكرو، فقد السوائل، مع الخطوات والمصادر وحجب الأقل من 18','مصمم وجبات يحسب من القاعدة، مع بدائل وإضافة صنف خاص','موسوعة مكملات: 8 مواد من مصادر مقروءة','6 حالات تطبيقية','ملف لاعب محلي مع حذف وتصدير','مساعد أسئلة وأجوبة محلي (ليس ذكاء اصطناعيا)'];
+ var todo=['لم يُقرأ رقم موثق ليوم الراحة الكامل؛ درس التمثيل الغذائي مبني على صفحة OpenStax واحدة','كل الدروس "تحتاج مراجعة" ولم يراجعها متخصص؛ بعضها قصير','مكملات: الإلكتروليتات والفيتامينات والمعادن لم تُكتب','أطعمة مصرية محدودة بما في USDA فقط (لا ملوخية ولا كشري ولا خبز بلدي)؛ لا قيم للأطعمة غير الموجودة','لا يوجد رقم موثق ليوم الراحة','نطق المصطلحات بالعربية تقريبي','لم يُجرَّب على هاتف أندرويد حقيقي','رسوم بيانية بسيطة فقط','لم تُستخدم مصادر IOC وFIFA بعد'];
+ return head('حالة التطبيق','/more')+'<div class="card"><h3 class="ok">مكتمل</h3><ul>'+done.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></div><div class="card bad"><h3>غير مكتمل أو محدود</h3><ul>'+todo.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></div><div class="card"><h3>يعمل دون اتصال</h3>كل شيء. لا خدمات خارجية مطلوبة. روابط المصادر تفتح في المتصفح.</div>'};
+routes.more=function(){return head('المزيد','/home')+[['#/supp','💊 موسوعة المكملات'],['#/qa','💬 مساعد التغذية'],['#/cases','⚽ حالات تطبيقية'],['#/profile','👤 ملف اللاعب'],['#/gloss','📖 المصطلحات'],['#/sources','📚 المصادر والمراجع'],['#/status','📋 حالة التطبيق']].map(function(r){return '<div class="card click" onclick="location.hash=\''+r[0]+'\'">'+r[1]+'</div>'}).join('')};
+go();
+window.__SNP={routes:routes,S:function(){return S},MEAL:MEAL,CALC:CALC,calcResult:calcResult};
+})();
+</script>
+</body></html>
