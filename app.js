@@ -46,7 +46,7 @@ function nav(n){var items=[['home','🏠','الرئيسية'],['academy','🎓',
 window.addEventListener('hashchange',go);
 /* ---------- home ---------- */
 routes.home=function(){var p=pct();var last=S.last&&LESSONS[S.last]?S.last:null;var next=lessonList().filter(function(k){return !S.done[k]})[0];
- return '<div class="top"><div><h1>SPORT NUTRITION &amp; PERFORMANCE PRO</h1><div class="tag">نظام متكامل للتغذية الرياضية والاستشفاء</div></div><button class="btn alt sm" id="th">'+(S.theme==='light'?'ليلي':'نهاري')+'</button></div>'+
+ return '<div class="top"><div><h1>التغذية الرياضية والأداء</h1><div class="tag">نظام متكامل للتغذية الرياضية والاستشفاء</div></div><button class="btn alt sm" id="th">'+(S.theme==='light'?'ليلي':'نهاري')+'</button></div>'+
  disc()+
  '<input id="q" placeholder="ابحث في الدروس والأطعمة والمصطلحات..." onkeydown="if(event.key===\'Enter\')location.hash=\'#/search?\'+encodeURIComponent(this.value)">'+
  '<div class="card"><b>تقدمك التعليمي</b><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="tag">'+p.d+' من '+p.t+' درسا مكتملا (من أصل 15 وحدة، منها '+MODULES.filter(function(m){return m.l.length}).length+' لها دروس حاليا)</div></div>'+
