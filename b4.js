@@ -150,6 +150,156 @@ function examSet(){
  var ks=Object.keys(LESSONS);var n=(S.examN||0);S.examN=n+1;save();
  var out=[];
  ks.forEach(function(k,i){
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(v){var x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:NaN}
+function r1(x){return Math.round(x*10)/10}
+function r0(x){return Math.round(x)}
+/* ---------- arabic digits layer ---------- */
+var ARD={'0':'\u0660','1':'\u0661','2':'\u0662','3':'\u0663','4':'\u0664','5':'\u0665','6':'\u0666','7':'\u0667','8':'\u0668','9':'\u0669'};
+var SKIPN={'SCRIPT':1,'STYLE':1,'CODE':1,'TEXTAREA':1,'INPUT':1};
+function arText(s){return String(s).replace(/(?<![A-Za-z0-9])([0-9]+)(?![A-Za-z0-9])/g,function(r){return r.replace(/[0-9]/g,function(d){return ARD[d]})})}
+function latinBlock(node){
+ var p=node.parentNode;
+ for(var i=0;i<3&&p&&p.className!==undefined;i++,p=p.parentNode){
+  var c=String(p.className||'');
+  if(/(^|\s)en(\s|$)|refen|(^|\s)src(\s|$)|srclink/.test(c))return true;
+ }
+ return false;
+}
+function arNode(t){
+ if(!t||!t.nodeValue)return;
+ var p=t.parentNode;if(!p||SKIPN[p.nodeName])return;
+ var v=t.nodeValue;
+ if(!/[0-9\u0660-\u0669]/.test(v))return;
+ if(/[0-9\u0660-\u0669]/.test(v)&&p.nodeType===1){var cs=window.getComputedStyle(p);if(cs&&parseFloat(cs.fontSize)<18)p.style.fontSize='18px'}
+ if(!/[\u0600-\u06FF]/.test(v)&&latinBlock(t))return;
+ var nv=arText(v);if(nv!==v)t.nodeValue=nv;
+}
+var ARSEEN=window.WeakSet?new WeakSet():null;
+function arDigits(root){
+ if(!root||!document.createTreeWalker)return;
+ if(ARSEEN&&root.nodeType===1){if(ARSEEN.has(root))return;ARSEEN.add(root)}
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n;
+ while((n=w.nextNode()))arNode(n);
+ var els=root.querySelectorAll?root.querySelectorAll('[placeholder]'):[];
+ for(var i=0;i<els.length;i++){var ph=els[i].getAttribute('placeholder');if(ph&&/[0-9]/.test(ph))els[i].setAttribute('placeholder',arText(ph))}
+}
+function startArObs(){
+ if(!window.MutationObserver)return;
+ var mo=new MutationObserver(function(ms){
+  for(var i=0;i<ms.length;i++){var m=ms[i];
+   if(m.type==='characterData'){arNode(m.target);continue}
+   for(var j=0;j<m.addedNodes.length;j++){var nd=m.addedNodes[j];
+    if(nd.nodeType===3)arNode(nd);
+    else if(nd.nodeType===1&&!SKIPN[nd.nodeName])arDigits(nd);
+   }}
+ });
+ ['app','hd','nav'].forEach(function(id){var el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true,characterData:true})});
+}
+/* ---------- storage ---------- */
+var KEY='snpp_v1';
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+ S.done=S.done||{};S.quiz=S.quiz||{};S.profiles=S.profiles||[];S.custom=S.custom||[];S.seen=S.seen||0;S.active=S.active||null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+function applyTheme(){document.body.className=''}
+applyTheme();
+/* ---------- helpers ---------- */
+function Z(n){return n===0?'صفر':n}
+function fmtz(v,d){return Number(v)===0?'صفر':fmt(v,d)}
+function rz0(v){return Number(v)===0?'صفر':r0(v)}
+function rz1(v){return Number(v)===0?'صفر':r1(v)}
+function U(n){return n===1?'درس واحد':n===2?'درسان':(n<=10?n+' دروس':n+' درسا')}
+var ORD=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة'];
+var SUPPS=[
+{id:'protein',ar:'مكملات البروتين',en:'Protein supplements',what:'مساحيق أو مشروبات تزيد البروتين اليومي.',ev:'تحليل Morton 2018 (49 دراسة، 1863 مشاركا): تحسّن طفيف في القوة والكتلة الخالية من الدهون مع التمرين المقاوم لدى الأصحاء البالغين، ونص الملخص: تقل فعالية المكمل مع تقدم العمر وتزيد مع خبرة التدريب.',lim:'لا تضيف مكسبا بعد نحو 1.6 جم/كجم/يوم إجمالا. معظم الدراسات على بالغين؛ UEFA تذكر أن من 1.6 إلى 2.2 جم/كجم يمكن تحقيقها من الغذاء المختلط.',risk:'لم تُقرأ مصادر عن مخاطر محددة. جودة المنتج غير مضمونة.',cau:'مصدر الأمان: لم يُتحقق من مصدر. استشر مختصا.',avoid:'القاصرون: موقف SDA أن المكملات للأداء غير مناسبة وغير ضرورية.',dop:'لم يتحقق التطبيق من موقف المكافحة لهذا المكمل.',src:['PROT','UEFA','SDA']},
+{id:'creatine',ar:'الكرياتين',en:'Creatine',what:'مركب طبيعي في اللحم والسمك، يُباع مكملا (مونوهيدرات غالبا).',ev:'ISSN: يرفع مخزون الكرياتين في العضلة ويحسّن الأداء عالي الشدة المتقطع في دراسات كثيرة؛ NIH ODS: فائدة قليلة في رياضات التحمل.',lim:'تفاوت في الاستجابة بين الأفراد، وبعض الدراسات تشير لمكسب أقل لدى النساء؛ أغلب الدراسات على الرجال.',risk:'ODS: زيادة وزن بسبب احتباس الماء، وغثيان وإسهال وتشنج عضلي كحالات متفرقة. ISSN: لم تجد أن الكرياتين يزيد الجفاف أو التشنج في دراسات ذكرتها.',cau:'ODS: الدراسات على بالغين رياضيين مدربين.',avoid:'القاصرون (SDA)، ومن لديه مرض كلوي أو يتناول أدوية: يُسأل الطبيب (تحذير عام من التطبيق).',dop:'ISSN: لا تحظره أي منظمة رياضية، لكن بعضها يمنع تقديم بعض المكملات للرياضيين من الفرق.',src:['CRE','ODS','SDA']},
+{id:'caffeine',ar:'الكافيين',en:'Caffeine',what:'منبه موجود في القهوة والشاي والمشروبات والأقراص.',ev:'ISSN 2021: فائدة صغيرة إلى متوسطة في التحمل والسرعة والقفز والقوة عند من 3 إلى 6 ملجم/كجم لدى البالغين، وأكثر ثباتا في التحمل. جرعات عالية جدا (9 ملجم/كجم) ترفع الآثار الجانبية.',lim:'التفاوت بين الأفراد كبير (وراثي وتعوّد).',risk:'تأثير على النوم والقلق عند بعض الأشخاص.',cau:'ISSN: التوقيت الأكثر شيوعا قبل التمرين بـ60 دقيقة.',avoid:'القاصرون (غير مناسب)، الحوامل، القلبيون: يُسأل الطبيب.',dop:'ISSN: كافيين مُراقَب من WADA وليس محظورا حاليا؛ حد البول 12 ميكروجرام/مل يعادل نحو 10 ملجم/كجم عن طريق الفم.',src:['CAF','SDA']},
+{id:'arginine',ar:'أرجينين',en:'Arginine',what:'حمض أميني يُسوّق لتحسين تدفق الدم.',ev:'ODS: تجارب محدودة بنتائج متضاربة؛ أثر ضئيل أو معدوم على توسع الأوعية.',lim:'لا دليل كاف.',risk:'ODS: أعراض معدية (إسهال، غثيان) مع الجرعات الأكبر.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']},
+{id:'betaine',ar:'بيتايين',en:'Betaine',what:'مركب يُسوّق لزيادة القوة.',ev:'ODS: تحسن محتمل متواضع في القوة والقدرة في دراسات صغيرة ونتائجها متضاربة.',lim:'تجارب قليلة على رجال.',risk:'ODS: لا آثار جانبية معروفة.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']},
+{id:'tribulus',ar:'تريبولوس',en:'Tribulus terrestris',what:'نبات يُسوّق لرفع التستوستيرون.',ev:'ODS: لا أثر على القوة أو كتلة الجسم الخالية من الدهون أو الهرمونات.',lim:'تجارب صغيرة وقصيرة.',risk:'ODS: الأمان غير مدروس جيدا.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']},
+{id:'antler',ar:'قرن الأيل المخملي',en:'Deer antler velvet',what:'منتج يُسوّق لعوامل نمو.',ev:'ODS: لا دليل على تحسين التحمل أو القوة.',lim:'تجارب قليلة.',risk:'ODS: الأمان غير مدروس جيدا.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']},
+{id:'balanine',ar:'بيتا-ألانين',en:'Beta-alanine',what:'حمض أميني غير بروتيني يرفع الكارنوسين في العضلة، وهو يخفف حموضة العضلة أثناء الجهد.',ev:'ISSN 2015: جرعة من 4 إلى 6 جم يوميا لمدة من 2 إلى 4 أسابيع على الأقل تحسّن الأداء، والأثر أوضح في المهام المفتوحة التي تدوم من 1 إلى 4 دقائق. الدراسات على جهد يزيد عن 25 دقيقة قليلة.',lim:'ISSN: يحتاج أبحاثا أكثر للقوة وللتحمل بعد 25 دقيقة. الأثر يحتاج أسابيع، وليس جرعة قبل المباراة.',risk:'ISSN: العَرَض الوحيد المسجل هو التنميل (باريستيزيا)، شائع فوق 800 ملجم دفعة واحدة، ويزول عادة خلال 60 إلى 90 دقيقة، ويقل بجرعات مقسمة أو بالمنتج بطيء الإطلاق. لا دليل أنه ضار.',cau:'الموقف يصف الأمان للأصحاء البالغين بجرعات الدراسات (معلومات محدودة).',avoid:'القاصرون (لم يُقرأ مصدر للفئة العمرية).',dop:'لم يتحقق.',src:['BA']},
+{id:'bcaa',ar:'الأحماض الأمينية متفرعة السلسلة',en:'BCAAs',what:'ليوسين وأيزوليوسين وفالين.',ev:'ODS: دليل ضعيف على تحسين أداء التحمل الهوائي؛ قد تؤخر الإحساس بالتعب لدى البعض.',lim:'أبحاث محدودة.',risk:'لم تُقرأ تفاصيل.',cau:'',avoid:'القاصرون.',dop:'لم يتحقق.',src:['ODS']}
+];
+var PENDING_SUPP=['إلكتروليتات (لم تُقرأ مصادرها بعد)','فيتامينات ومعادن (لم تُقرأ مصادرها بعد)','مكملات أخرى (لم تُقرأ بعد)'];
+
+function srcList(keys){return '<ul class="srcs">'+keys.map(function(k){var s=SRC[k],ar=(typeof SRCT!=='undefined'&&SRCT[k])?SRCT[k]:'';return '<li class="sref">'+(ar?'<div class="refar">'+esc(ar)+'</div>':'')+'<div class="refen">'+esc(s.n)+'</div><div class="src">'+esc(s.r)+'</div><a class="btn alt sm srclink" href="'+s.u+'" target="_blank" rel="noopener">افتح المصدر</a></li>'}).join('')+'</ul>'}
+function allFoods(){return FOODS.concat(S.custom.map(function(c){return {id:c.id,ar:c.ar,en:c.ar,usda:'',cat:c.cat,state:'ready',n:c.n,portion:null,custom:true}}))}
+function foodById(id){var a=allFoods();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function nv(f,k,g){var v=f.n[k];return v==null?null:v*g/100}
+function lessonList(){return Object.keys(LESSONS)}
+function pct(){var t=lessonList().length,d=lessonList().filter(function(k){return S.done[k]}).length;return {t:t,d:d,p:t?r0(d*100/t):0}}
+function disc(){return '<div class="card"><h2 style="margin-top:0">حدود التطبيق</h2><div>تعليمي فقط. ليس بديلا عن الطبيب أو أخصائي التغذية الرياضية المرخص، ولا يقدم تشخيصا أو خطة علاجية. المحتوى من إعداد الباني من مصادر منشورة، وآخر مراجعة: '+(typeof REVIEWED_AR!=='undefined'?REVIEWED_AR:REVIEWED)+'.</div><div class="tag">في الطوارئ الطبية اتصل بالإسعاف فورا.</div></div>'}
+function head(t,back){var hd=document.getElementById('hd');
+ if(hd){hd.innerHTML='<a class="hbtn'+(back?'':' off')+'" href="#'+(back||'/home')+'" aria-label="رجوع">'+ICO.back+'</a><div class="httl">'+t+'</div><a class="hbtn" href="#/home" aria-label="الرئيسية">'+ICO.home+'</a>'}
+ return ''}
+/* ---------- router ---------- */
+var ICO={
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+home:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.8 20v-5.4h4.4V20"/></svg>',
+academy:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 12 4l9.5 4.5L12 13 2.5 8.5z"/><path d="M6 10.6V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.4"/><path d="M21.5 8.5v5"/></svg>',
+exam:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9.4 12.6l1.8 1.8 3.6-3.8"/></svg>',
+tools:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M22 20H2"/></svg>',
+foods:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.4c-1-1.2-2.4-1.9-4-1.9C5.4 6.5 3.5 8.8 3.5 12c0 4 2.6 7.8 5.2 7.8 1 0 1.7-.4 3.3-.4s2.3.4 3.3.4c2.6 0 5.2-3.8 5.2-7.8 0-3.2-1.9-5.5-4.5-5.5-1.6 0-3 .7-4 1.9z"/><path d="M12 8.4V6.6c0-1.7 1.1-3 2.7-3.4"/></svg>',
+more:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>',
+sweat:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3.2 4 5.5 6.6 5.5 9.4A5.5 5.5 0 0 1 12 18.4a5.5 5.5 0 0 1-5.5-5.5c0-2.8 2.3-5.4 5.5-9.4z"/></svg>',
+supp:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 9.2 14.5 14.8"/></svg>',
+cases:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l2.6 4.9-2.6 1.4-2.6-1.4L12 7.5z"/><path d="M12 13.8V16"/></svg>',
+profile:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>',
+qa:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4v-14z"/><path d="M8.5 10.5h7"/></svg>',
+status:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 12h7M8.5 15.5h5"/></svg>',
+sources:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.4 5.3 8.4 4.8 5 5v13c3.4-.2 5.4.3 7 1.5 1.6-1.2 3.6-1.7 7-1.5V5c-3.4-.2-5.4.3-7 1.5z"/><path d="M12 6.5V19"/></svg>',
+intro:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3v18"/><path d="M6.5 4.5h11l-2.6 4 2.6 4h-11"/></svg>',
+ calc:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 7.5h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>',
+meal:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5h17"/><path d="M5 11.5a7 7 0 0 1 14 0"/><path d="M12 20v-3"/><path d="M8 20h8"/></svg>'
+};
+var routes={};
+function go(){var h=location.hash.replace(/^#/,'')||'/home';var p=h.split('?')[0].split('/').filter(Boolean);var name=p[0]||'home';var f=routes[name]||routes.home;try{$('#app').innerHTML=f(p.slice(1),h.indexOf('?')>0?decodeURIComponent(h.split('?')[1]):'')}catch(e){$('#app').innerHTML='<div class="card bad">حدث خطأ: '+esc(e.message)+'</div>'}
+ arDigits(document.getElementById('app'));arDigits(document.getElementById('hd'));
+ window.scrollTo(0,0);nav(name);arDigits(document.getElementById('nav'));if(!window.__arObs){window.__arObs=1;startArObs()}if(window._after){var a=window._after;window._after=null;a()}}
+function nav(n){var items=[['home','home','الرئيسية'],['academy','academy','الأكاديمية'],['tools','tools','الأدوات'],['foods','foods','الأطعمة'],['more','more','المزيد']];
+ var grp={home:'home',academy:'academy',module:'academy',lesson:'academy',tools:'tools',calc:'tools',meal:'tools',sweat:'tools',cases:'tools',case:'tools',exam:'academy',foods:'foods',food:'foods'};var cur=grp[n]||'more';
+ $('#nav').innerHTML=items.map(function(i){return '<a href="#/'+i[0]+'" class="'+(i[0]===cur?'on':'')+'"><b>'+ICO[i[1]]+'</b><span>'+i[2]+'</span></a>'}).join('');
+ var nv=document.getElementById('nav'),ap=document.getElementById('app');
+ if(nv&&ap){ap.style.paddingBottom=Math.max(90,Math.ceil(nv.getBoundingClientRect().height+24))+'px'}}
+window.addEventListener('hashchange',go);
+/* ---------- first-run intro ---------- */
+var APP_INTRO={
+ t:'التغذية الرياضية والأداء',
+ s:'مرجع عربي مبني على مصادر قُرئت فعلًا، يشرح تغذية اللاعب من الأساس إلى يوم المباراة: الأكل، والسوائل، والمكملات، والاستشفاء، بأرقام محسوبة وخطوات تنفيذ.',
+ b:['دروس معمّقة، كل درس بمصادره والجزء المأخوذ منها.',
+    'أدوات حساب: الطاقة والماكرو، وفقد السوائل، ومصمم وجبات من قاعدة بيانات الأطعمة.',
+    'اختبار شامل من سؤال لكل درس، وملف لاعب يحفظ تقدمك على جهازك.']
+};
+routes.intro=function(){
+ var I=APP_INTRO;
+ return head('ما هذا التطبيق؟','/home')+
+ '<div class="card"><h1 style="color:var(--pri);margin:0 0 10px;font-size:1.25rem">'+esc(I.t)+'</h1><div>'+esc(I.s)+'</div></div>'+
+ '<div class="card"><h2 style="margin-top:0">ماذا يفعل هذا التطبيق</h2><ul>'+I.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+disc()+
+ '<button class="btn" id="introGo" style="width:100%">ابدأ</button>';
+};
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='introGo'){S.seen=1;save();location.hash='#/home'}});
+/* ---------- home ---------- */
+routes.home=function(){var p=pct();var last=S.last&&LESSONS[S.last]?S.last:null;var next=lessonList().filter(function(k){return !S.done[k]})[0];
+ return head('التغذية الرياضية والأداء','')+'<div class="card"><div class="row" style="align-items:center"><div class="tag" style="flex:2">نظام متكامل للتغذية الرياضية والاستشفاء</div></div></div>'+
+ '<input id="q" placeholder="ابحث في الدروس والأطعمة والمصطلحات..." onkeydown="if(event.key===\'Enter\')location.hash=\'#/search?\'+encodeURIComponent(this.value)">'+
+ '<div class="card"><b>تقدمك التعليمي</b><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="tag">'+(p.d?'<span class="num">'+p.d+' من '+p.t+'</span> درسا'+(p.d===p.t?' (أكملت كل الدروس)':''):'لم تبدأ أي درس بعد، من أصل <span class="num">'+p.t+'</span> درسا')+' (التطبيق فيه 15 وحدة، منها '+MODULES.filter(function(m){return m.l.length}).length+' لها دروس حاليا)</div></div>'+
+ (next?'<div class="card click" onclick="location.hash=\'#/lesson/'+next+'\'"><div class="tag">'+(last?'أكمل':'ابدأ')+' الدرس التالي</div><b>'+esc(LESSONS[next].ar)+'</b></div>':'')+
+ '<div class="grid">'+
+ [['#/academy','academy','الأكاديمية','وحدات ودروس معمقة'],['#/calc','calc','مختبر الاحتياجات','حسابات الجسم والطاقة'],['#/meal','meal','مصمم الوجبات','من قاعدة بيانات'],['#/foods','foods','مكتبة الأطعمة',allFoods().length+' صنفا'],['#/sweat','sweat','الترطيب','حاسبة العرق'],['#/supp','supp','المكملات','موسوعة محايدة'],['#/exam','exam','الاختبار الشامل','سؤال من كل درس'],['#/cases','cases','حالات تطبيقية',CASES.length+' حالات'],['#/profile','profile','ملف اللاعب','يحفظ على جهازك']].map(function(c){return '<div class="card sc click" onclick="location.hash=\''+c[0]+'\'"><div class="ico">'+ICO[c[1]]+'</div><b>'+c[2]+'</b><div class="tag">'+c[3]+'</div></div>'}).join('')+'</div>'+
+ '<div class="card click" onclick="location.hash=\'#/qa\'"><span class="ico inl">'+ICO.qa+'</span> <b>مساعد التغذية (أسئلة وأجوبة محلية)</b><div class="tag">ليس ذكاء اصطناعيا، بل قاعدة أجوبة مكتوبة مسبقا</div></div>'+
+ '<div class="card click" onclick="location.hash=\'#/status\'"><span class="ico inl">'+ICO.status+'</span> <b>حالة التطبيق</b><div class="tag">ما اكتمل وما لم يكتمل</div></div>';
+};
+/* ---------- final exam ---------- */
+function examSet(){
+ var ks=Object.keys(LESSONS);var n=(S.examN||0);S.examN=n+1;save();
+ var out=[];
+ ks.forEach(function(k,i){
   var L=LESSONS[k],D=(typeof DEEP!=='undefined'&&DEEP[k])||{},Q=(D.quiz||L.quiz||[]);
   if(!Q.length)return;
   var q=Q[(i+n)%Q.length],opts=q.o.slice(),a=q.a;
