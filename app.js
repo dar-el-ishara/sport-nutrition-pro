@@ -46,19 +46,19 @@ function nav(n){var items=[['home','🏠','الرئيسية'],['academy','🎓',
 window.addEventListener('hashchange',go);
 /* ---------- home ---------- */
 routes.home=function(){var p=pct();var last=S.last&&LESSONS[S.last]?S.last:null;var next=lessonList().filter(function(k){return !S.done[k]})[0];
- return '<div class="top"><div><h1>SPORT NUTRITION &amp; PERFORMANCE PRO</h1><div class="tag en">Complete Sports Nutrition &amp; Recovery System</div></div><button class="btn alt sm" id="th">'+(S.theme==='light'?'ليلي':'نهاري')+'</button></div>'+
+ return '<div class="top"><div><h1>SPORT NUTRITION &amp; PERFORMANCE PRO</h1><div class="tag">نظام متكامل للتغذية الرياضية والاستشفاء</div></div><button class="btn alt sm" id="th">'+(S.theme==='light'?'ليلي':'نهاري')+'</button></div>'+
  disc()+
  '<input id="q" placeholder="ابحث في الدروس والأطعمة والمصطلحات..." onkeydown="if(event.key===\'Enter\')location.hash=\'#/search?\'+encodeURIComponent(this.value)">'+
  '<div class="card"><b>تقدمك التعليمي</b><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="tag">'+p.d+' من '+p.t+' درسا مكتملا (من أصل 15 وحدة، منها '+MODULES.filter(function(m){return m.l.length}).length+' لها دروس حاليا)</div></div>'+
  (next?'<div class="card click" onclick="location.hash=\'#/lesson/'+next+'\'"><div class="tag">'+(last?'أكمل':'ابدأ')+' الدرس التالي</div><b>'+esc(LESSONS[next].ar)+'</b></div>':'')+
  '<div class="grid">'+
- [['#/academy','🎓','الأكاديمية','15 وحدة'],['#/calc','📊','مختبر الاحتياجات','BMI وBMR وماكرو'],['#/meal','🍽️','مصمم الوجبات','من قاعدة بيانات'],['#/foods','🍽','مكتبة الأطعمة',allFoods().length+' صنفا'],['#/sweat','💧','الترطيب','حاسبة العرق'],['#/supp','💊','المكملات','موسوعة محايدة'],['#/cases','⚽','حالات تطبيقية',CASES.length+' حالات'],['#/profile','👤','ملف اللاعب','يحفظ على جهازك']].map(function(c){return '<div class="card click" onclick="location.hash=\''+c[0]+'\'"><div style="font-size:26px">'+c[1]+'</div><b>'+c[2]+'</b><div class="tag">'+c[3]+'</div></div>'}).join('')+'</div>'+
+ [['#/academy','🎓','الأكاديمية','وحدات ودروس معمقة'],['#/calc','📊','مختبر الاحتياجات','حسابات الجسم والطاقة'],['#/meal','🍽️','مصمم الوجبات','من قاعدة بيانات'],['#/foods','🍽','مكتبة الأطعمة',allFoods().length+' صنفا'],['#/sweat','💧','الترطيب','حاسبة العرق'],['#/supp','💊','المكملات','موسوعة محايدة'],['#/cases','⚽','حالات تطبيقية',CASES.length+' حالات'],['#/profile','👤','ملف اللاعب','يحفظ على جهازك']].map(function(c){return '<div class="card click" onclick="location.hash=\''+c[0]+'\'"><div style="font-size:26px">'+c[1]+'</div><b>'+c[2]+'</b><div class="tag">'+c[3]+'</div></div>'}).join('')+'</div>'+
  '<div class="card click" onclick="location.hash=\'#/qa\'">💬 <b>مساعد التغذية (أسئلة وأجوبة محلية)</b><div class="tag">ليس ذكاء اصطناعيا، بل قاعدة أجوبة مكتوبة مسبقا</div></div>'+
  '<div class="card click" onclick="location.hash=\'#/status\'">📋 <b>حالة التطبيق</b><div class="tag">ما اكتمل وما لم يكتمل</div></div>';
 };
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='th'){S.theme=S.theme==='light'?'dark':'light';save();applyTheme();go()}});
 /* ---------- academy ---------- */
-routes.academy=function(){var q='';var ks=Object.keys(LESSONS);var tw=0;ks.forEach(function(k){tw+=lessonWords((typeof DEEP!=='undefined'&&DEEP[k])||{},LESSONS[k])});return head('الأكاديمية','/home')+'<div class="tag">'+ks.length+' درسا معمقا، مجموع '+tw+' كلمة، بمتوسط '+Math.round(tw/ks.length)+' كلمة للدرس. كل درس فيه شرح من الصفر وخطوات وأمثلة ومصطلحات وأخطاء شائعة ومصادر مقروءة.</div>'+MODULES.map(function(m,i){var has=m.l.length;var d=m.l.filter(function(k){return S.done[k]}).length;return '<div class="card click" onclick="location.hash=\'#/module/'+m.id+'\'"><div class="tag">الوحدة '+(i+1)+'</div><b>'+m.ar+'</b> <span class="tag en">'+m.en+'</span><div class="tag">'+(has?d+'/'+has+' درس':'قيد الإعداد: لم يُكتب بعد')+'</div></div>'}).join('')};
+routes.academy=function(){var q='';var ks=Object.keys(LESSONS);var tw=0;ks.forEach(function(k){tw+=lessonWords((typeof DEEP!=='undefined'&&DEEP[k])||{},LESSONS[k])});return head('الأكاديمية','/home')+'<div class="tag">'+ks.length+' درسا معمقا، مجموع '+tw+' كلمة، بمتوسط '+Math.round(tw/ks.length)+' كلمة للدرس. كل درس فيه شرح من الصفر وخطوات وأمثلة ومصطلحات وأخطاء شائعة ومصادر مقروءة.</div>'+MODULES.map(function(m,i){var has=m.l.length;var d=m.l.filter(function(k){return S.done[k]}).length;return '<div class="card click" onclick="location.hash=\'#/module/'+m.id+'\'"><div class="tag">الوحدة '+(i+1)+'</div><b>'+m.ar+'</b><div class="tag">'+(has?d+'/'+has+' درس':'قيد الإعداد: لم يُكتب بعد')+'</div></div>'}).join('')};
 routes.module=function(a){var m=MODULES.filter(function(x){return x.id===a[0]})[0];if(!m)return head('غير موجود','/academy');
  return head(m.ar,'/academy')+(m.l.length?m.l.map(function(k){var L=LESSONS[k];return '<div class="card click" onclick="location.hash=\'#/lesson/'+k+'\'"><b>'+esc(L.ar)+'</b> <span class="tag">'+L.lvl+(S.done[k]?' ✓':'')+'</span></div>'}).join(''):'<div class="card warn">هذه الوحدة لم تُكتب بعد. لن أضع محتوى بلا مصادر مقروءة.</div>')};
 routes.lesson=function(a){var k=a[0],L=LESSONS[k];if(!L)return head('غير موجود','/academy');S.last=k;save();
@@ -80,7 +80,7 @@ routes.lesson=function(a){var k=a[0],L=LESSONS[k];if(!L)return head('غير مو
  B+='<h2>اختبار قصير</h2>'+qz+'<div id="qr" class="ok"></div>';
  B+='<h2>المراجع وما أُخذ منها</h2><div class="card">'+RF.map(function(r){var s=SRC[r[0]];if(!s)return '';return '<div><b>'+esc(s.n)+'</b><div>'+esc(r[1])+'</div><div class="src"><a href="'+s.u+'" target="_blank" rel="noopener">'+esc(s.u)+'</a><br>'+esc(s.r)+'</div></div><hr>'}).join('')+'</div>';
  B+='<div class="tag">طول الدرس: '+lessonWords(D,L)+' كلمة.</div>';
- return head(esc(L.ar),'/academy')+'<div class="tag en">'+esc(L.en)+' | '+L.lvl+'</div>'+disc()+B+
+ return head(esc(L.ar),'/academy')+'<div class="tag">المستوى: '+L.lvl+'</div>'+disc()+B+
  '<button class="btn" id="dn">'+(S.done[k]?'مكتمل ✓ (إلغاء)':'تحديد الدرس كمكتمل')+'</button>';
 };
 function wc1(s){return s?String(s).trim().split(/\s+/).filter(Boolean).length:0}
